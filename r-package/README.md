@@ -300,7 +300,7 @@ source(system.file("examples", "compare-priors.R", package = "eVille"))
 ```
 
 The notebook and scripts reproducing the paper's figures remain in the
-repository's separate [`experiments/` directory](../experiments).
+repository's separate [`experiments/` directory](https://github.com/DebolinaPaul/Robust_anytime_valid_t_test/tree/main/experiments).
 
 ## Development checks
 
