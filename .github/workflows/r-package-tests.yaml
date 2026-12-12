@@ -36,3 +36,14 @@ jobs:
             args = c("--as-cran", "--no-manual"),
             error_on = "warning"
           )
+      - name: Build the CRAN submission file
+        shell: bash
+        working-directory: ${{ github.workspace }}
+        run: R CMD build r-package
+
+      - name: Save the CRAN submission file
+        uses: actions/upload-artifact@v7
+        with:
+          name: eVille-CRAN-source
+          path: eVille_*.tar.gz
+          if-no-files-found: error
