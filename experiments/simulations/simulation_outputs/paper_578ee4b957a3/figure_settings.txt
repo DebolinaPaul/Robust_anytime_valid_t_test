@@ -1,0 +1,11 @@
+All results below use mode paper. Alternative observations are independent N(0.5,1).
+
+Figure 1 (power_vs_m_priors.pdf): fixed-time rejection at n = [20, 50, 100, 150], alpha = 0.1, using 10000 shared streams. The horizontal axis is prior location. The Lebesgue line is eVille only.
+
+Figure 2 (pvalue_vs_n_simulated.pdf): one stream, n = 2 to 300; prior locations [0.5, 2.0, 8.0, 32.0]. Shown are running p-values, with reference level 0.05.
+
+Figure S.1 (supp_power_vs_m_laplace.pdf): the Figure 1 design with all five priors. The two dashed green segments are the two Laplace limiting powers, calibrated for the respective tilted Lebesgue measures.
+
+Figure S.2 (supp_power_vs_scale.pdf): all five proper priors centred at zero; scales [0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1.0, 2.0, 5.0, 10.0, 20.0, 50.0, 100.0]; n = [20, 50, 100, 150]. Shared streams, same alpha as Figure 1.
+
+Additional figure (pvalue_vs_n_simulated_supplement.pdf): the Figure 2 trajectory for all five priors.
