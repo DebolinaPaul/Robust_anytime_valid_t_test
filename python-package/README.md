@@ -1,24 +1,22 @@
 # eVille: anytime-valid one-sample t-tests in Python
 
-Python implementation accompanying **"Bayes-assisted anytime-valid t-tests
-for Gaussian means with unknown variance"**, by Debolina Paul, Patrick
-Rebeschini and François Caron.
+`eville` implements anytime-valid one-sample $t$-tests for a Gaussian
+mean with unknown variance. Given observations in sampling order and
+a prior on the standardised effect size, the package reports running
+$p$-values and first rejection times under Ville and extended Ville
+calibration. Monitoring begins at the second observation.
 
-**eVille implements one-sample t-tests for a Gaussian mean with unknown
-variance**, using Ville and extended Ville calibration. Supply observations
-in their sampling order to obtain running values, first rejection times,
-summaries and plots. Monitoring starts at observation 2.
+The package supports Gaussian, Cauchy, Student-$t_5$, Laplace and
+horseshoe priors, as well as full-line and half-line Lebesgue
+benchmarks. The statistical method is described in
+*Bayes-assisted anytime-valid t-tests for Gaussian means with unknown
+variance* by Debolina Paul, Patrick Rebeschini and François Caron.
 
-The package supports Gaussian, Cauchy, Student-t5, Laplace and genuine
-horseshoe effect-size priors, together with the centered Rouder prior and
-full or half-line Lebesgue benchmarks. It uses the prior parameterizations
-and shared Monte Carlo null sample from the accompanying simulation notebook.
-
-**Calibration:** the default for proper priors is a finite Monte Carlo
-approximation. The exact anytime-valid guarantee belongs to the population
-calibration; the empirical approximation does not itself establish that
-guarantee. Numerical and Monte Carlo diagnostics are reported separately.
-Deterministic population calibration is also available.
+**Calibration.** For proper priors, the default extended Ville
+calibration uses a finite Monte Carlo sample. The exact anytime-valid
+guarantee applies to the population calibration. A deterministic
+calibration option is also available. Ordinary Ville calibration
+does not require Monte Carlo sampling.
 
 ## Installation
 
