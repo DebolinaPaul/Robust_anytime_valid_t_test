@@ -10,7 +10,7 @@ import numpy as np
 from scipy.integrate import quad
 from scipy.special import betaln, logsumexp
 from scipy import stats
-from .priors import Prior, ev_prior, _logpdf
+from .priors import Prior, ev_prior, _log_gaussian_opposite_half, _logpdf
 from . import _notebook_engine as _engine
 
 _NAMES = {'gaussian': 'Gaussian', 'cauchy': 'Cauchy', 'student_t5': 'Student-t5',
@@ -36,14 +36,21 @@ def _half_grid(upper, u, n, d, location, scale):
 
 
 def _half_once(t, upper, u, n, d, family, location, scale, log_mass, order):
-    breaks = _half_grid(upper, u, n, d, location, scale)
+    opposite_gaussian = family == 'gaussian' and location < 0
+    # Resolve the width of the conditional tail near zero.
+    grid_scale = scale / (1 - location / scale) if opposite_gaussian else scale
+    breaks = _half_grid(upper, u, n, d, location, grid_scale)
     left, right = breaks[:-1], breaks[1:]
     half = (right-left)/2
     mid = left+half
     q, log_w = _engine._legendre(order)
     theta = mid[:, None]+half[:, None]*q
     lw = np.log(half[:, None])+np.broadcast_to(log_w, theta.shape)
-    lp = _logpdf(theta, family, location, scale)
+    if opposite_gaussian:
+        lp = _log_gaussian_opposite_half(theta, location, scale)
+        log_mass = 0.0  # lp already includes the half-line normalization.
+    else:
+        lp = _logpdf(theta, family, location, scale)
     if family == 'horseshoe':
         # Use theta = location +/- r**4 on *every* interval on each side.
         # Only transforming the two adjacent intervals can leave a nearby

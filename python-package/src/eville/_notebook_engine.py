@@ -114,7 +114,8 @@ def _log_i_negative(a, n, order=128):
     # Chunking bounds temporary memory when refining many local scales.
     for start in range(0, aa.size, 2048):
         part = aa[start:start + 2048]
-        rate = np.maximum(part, math.sqrt(n))
+        # Match the Gamma proposal to the peak of the integrand in log radius.
+        rate = 0.5 * part + np.hypot(0.5 * part, math.sqrt(n))
         values = ((1 - part[:, None] / rate[:, None]) * nodes[None, :]
                   - 0.5 * (nodes[None, :] / rate[:, None]) ** 2
                   + log_weights[None, :])

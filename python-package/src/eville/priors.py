@@ -3,7 +3,7 @@ from dataclasses import dataclass, field
 import math
 import numpy as np
 from scipy.integrate import quad
-from scipy.special import betaln, exp1, hyp2f1, log_ndtr
+from scipy.special import betaln, erfcx, exp1, hyp2f1, log_ndtr
 from scipy import stats
 
 _FAMILIES = ('gaussian', 'cauchy', 'student_t5', 'laplace', 'horseshoe', 'lebesgue')
@@ -199,6 +199,15 @@ def _logpdf(theta, family, location, scale):
     raise ValueError('Unknown proper prior.')
 
 
+def _log_gaussian_opposite_half(y, location, scale):
+    """Log density on y > 0 for a Gaussian with location < 0 given Y > 0."""
+    a = -location / scale
+    with np.errstate(over='ignore'):
+        z = np.asarray(y, dtype=float) / scale
+        return (0.5 * math.log(2 / math.pi) - math.log(scale)
+                - math.log(erfcx(a / math.sqrt(2))) - z * (a + 0.5 * z))
+
+
 def ev_prior_density(theta, prior=None, log=False):
     """Evaluate a normalized prior density (Lebesgue: intensity, not density)."""
     prior = ev_prior() if prior is None else prior
@@ -221,7 +230,13 @@ def ev_prior_density(theta, prior=None, log=False):
     if not prior.proper:
         answer[inside] = 0.0
     elif np.any(inside):
-        answer[inside] = _logpdf(values[inside], prior.family, prior.location, prior.scale)-mass
+        direction = 1 if prior.alternative == 'greater' else -1
+        if (prior.family == 'gaussian' and prior.alternative != 'two.sided'
+                and direction * prior.location < 0):
+            answer[inside] = _log_gaussian_opposite_half(
+                direction * values[inside], direction * prior.location, prior.scale)
+        else:
+            answer[inside] = _logpdf(values[inside], prior.family, prior.location, prior.scale)-mass
     if not log:
         with np.errstate(over='ignore'):
             answer = np.exp(answer)

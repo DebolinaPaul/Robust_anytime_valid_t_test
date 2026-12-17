@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from itertools import chain, repeat
+import math
 from numbers import Real
 import warnings
 
@@ -22,7 +24,7 @@ def _finite_scalar(value, name):
     return value
 
 
-def _observations(x, mu):
+def _observations(x):
     if np.ma.isMaskedArray(x) and np.ma.getmaskarray(x).any():
         raise ValueError("x contains masked observations; all observations must be present")
     try:
@@ -34,26 +36,27 @@ def _observations(x, mu):
     values = values.astype(float, copy=True)
     if not np.all(np.isfinite(values)):
         raise ValueError("x must contain only finite observations; missing values are not removed")
-    mu = _finite_scalar(mu, "mu")
-    with np.errstate(over="ignore", invalid="ignore"):
-        centered = values - mu
-    if not np.all(np.isfinite(centered)):
-        raise ValueError("Centering x at mu exceeds floating-point range")
-    return centered
+    return values
 
 
-def _t_centered(centered):
-    # Match the notebook: normalize before calculating the centered variance.
-    # Recomputing each prefix avoids cancellation in a difference of squares.
-    scale = np.max(np.abs(centered))
-    if scale == 0:
+def _t_stat(values, mu):
+    n = len(values)
+    if np.all(values == values[0]):
         raise ValueError("Positive sample variance is required")
-    z = centered / scale
-    sd = np.std(z, ddof=1)
-    if not np.isfinite(sd) or sd <= 0:
-        raise ValueError("Positive sample variance is required")
+    # A common power of two keeps subtractions finite without changing t.
+    _, exponent = math.frexp(max(float(np.max(np.abs(values))), abs(mu)))
+    with np.errstate(under="ignore"):
+        z = np.ldexp(values, -exponent)
+        null = math.ldexp(mu, -exponent)
+        delta = z - z[0]
+        spread = np.max(np.abs(delta))
+    if spread == 0:
+        raise FloatingPointError("The t statistic exceeds floating-point range")
+    sd = np.std(delta / spread, ddof=1)
+    # Sum observations and the null offsets together before rounding the contrast.
+    mean_diff = math.fsum(chain(z, repeat(-null, n))) / n
     with np.errstate(over="ignore", invalid="ignore"):
-        t = np.sqrt(len(z)) * np.mean(z) / sd
+        t = (mean_diff / spread) * (math.sqrt(n) / sd)
     if not np.isfinite(t):
         raise FloatingPointError("The t statistic exceeds floating-point range")
     return float(t)
@@ -65,7 +68,7 @@ def t_statistic(x, mu=0.0):
     Computes ``sqrt(n) * mean(x - mu) / sd(x)`` with the sample standard
     deviation (``ddof=1``). Normalization protects against changes of units.
     """
-    return _t_centered(_observations(x, mu))
+    return _t_stat(_observations(x), _finite_scalar(mu, "mu"))
 
 
 def ev_log_evidence(x, prior=None, mu=0.0):
@@ -73,8 +76,8 @@ def ev_log_evidence(x, prior=None, mu=0.0):
     prior = ev_prior() if prior is None else prior
     if not isinstance(prior, Prior):
         raise TypeError("prior must be constructed with ev_prior()")
-    y = _observations(x, mu)
-    return float(ev_log_mixture(_t_centered(y), len(y), prior))
+    y = _observations(x)
+    return float(ev_log_mixture(_t_stat(y, _finite_scalar(mu, "mu")), len(y), prior))
 
 
 @dataclass
@@ -241,13 +244,13 @@ def ev_ttest(x, prior=None, mu=0.0, alpha=0.05, n0=2, calibration=None,
     if calibration_method not in ("monte_carlo", "deterministic"):
         raise ValueError("calibration_method must be 'monte_carlo' or 'deterministic'")
     mu = _finite_scalar(mu, "mu")
-    y = _observations(x, mu)
+    y = _observations(x)
     n = np.arange(2, len(y) + 1)
     # Validate the complete observed path before doing expensive calibration.
     ts = []
     for k in n:
         try:
-            ts.append(_t_centered(y[:k]))
+            ts.append(_t_stat(y[:k], mu))
         except (ValueError, FloatingPointError) as exc:
             raise type(exc)(f"At prefix n={k}: {exc}") from exc
     if calibration is None:
