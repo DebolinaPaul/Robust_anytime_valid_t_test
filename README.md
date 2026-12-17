@@ -2,15 +2,20 @@
 
 **Debolina Paul, Patrick Rebeschini and François Caron**
 
-This repository contains statistical software and numerical experiments
-for anytime-valid one-sample testing of a Gaussian mean with unknown
-variance. The methods incorporate prior information about a standardized
-effect size and compare reciprocal Ville calibration with extended Ville
-calibration. The principal focus is the effect of prior-data conflict on
-power and stopping times.
+We study how prior misspecification affects anytime-valid one-sample
+$t$-tests for a Gaussian mean with unknown variance. Both procedures
+use the same prior mixture of scale-invariant likelihood ratios;
+they differ in how they convert this evidence into a $p$-value.
 
-R and Python implementations are provided, together with the simulation
-studies and DepMap analyses.
+For fixed data with positive sample variance, translating any proper
+prior density arbitrarily far from the observed effect makes the
+reciprocal Ville $p$-value converge to one. Under extended Ville
+calibration, a prior with regularly varying tails instead recovers
+the $p$-value obtained from Lebesgue measure on the effect size.
+
+The repository provides [R](r-package/) and [Python](python-package/)
+implementations, [simulation studies](experiments/simulations/), and
+[analyses of DepMap gene-knockout data](experiments/depmap/).
 
 ## Statistical framework
 
