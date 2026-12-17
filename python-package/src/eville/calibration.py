@@ -49,6 +49,8 @@ def ev_null_sample(n=100000):
 
 
 def _real_vector(values, name, *, allow_infinite=False):
+    if np.ma.isMaskedArray(values) and np.ma.getmaskarray(values).any():
+        raise ValueError(f"{name} contains masked values")
     raw = np.asarray(values)
     if (raw.ndim != 1 or raw.size == 0 or raw.dtype.kind not in "iuf"
             or np.isnan(raw).any()
@@ -363,7 +365,7 @@ def ev_pvalues(log_evidence, calibration, relative_tolerance=None):
     """
     if not isinstance(calibration, Calibration):
         raise TypeError("calibration must be returned by ev_calibration")
-    values = np.asarray(log_evidence)
+    values = np.asanyarray(log_evidence)
     if values.ndim == 0:
         values = values.reshape(1)
     return pd.DataFrame(calibration.evaluate_many(values, relative_tolerance))
