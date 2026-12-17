@@ -127,8 +127,8 @@ sampling with mean 0.5 and variance 1.
 
 - Fixed-time rejection probabilities use 10,000 simulated streams,
   sample sizes 20, 50, 100 and 150, and significance level 0.1.
-- Running calibrated values use one independent trajectory of
-  150 observations and significance level 0.05.
+- Running minimum $p$-values are shown for one fixed simulated
+  trajectory, monitored from $n=2$ to $n=300$ at level $\alpha=0.05$.
 - The main figures include Gaussian, Cauchy and Student-t5 priors.
   Supplementary figures additionally include Laplace and horseshoe priors.
 
