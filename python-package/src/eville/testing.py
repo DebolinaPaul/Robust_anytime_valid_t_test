@@ -23,6 +23,8 @@ def _finite_scalar(value, name):
 
 
 def _observations(x, mu):
+    if np.ma.isMaskedArray(x) and np.ma.getmaskarray(x).any():
+        raise ValueError("x contains masked observations; all observations must be present")
     try:
         values = np.asarray(x)
     except (TypeError, ValueError) as exc:
