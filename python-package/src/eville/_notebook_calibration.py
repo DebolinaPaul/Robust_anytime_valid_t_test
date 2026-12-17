@@ -163,7 +163,7 @@ class MCCalibration:
         cuts = sorted(cuts)
         total = np.zeros(3, dtype=np.longdouble)
         for left, right in zip(cuts[:-1], cuts[1:]):
-            center = u[(left+right-1)//2]
+            center = (u[left] + u[right - 1]) / 2
 
             def coefficients(value, slope):
                 at_center = value+slope*(center-anchor)
