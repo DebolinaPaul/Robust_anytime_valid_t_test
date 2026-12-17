@@ -1,0 +1,40 @@
+name: Check eVille Python package
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "python-package/**"
+      - ".github/workflows/python-package-tests.yml"
+  pull_request:
+    paths:
+      - "python-package/**"
+      - ".github/workflows/python-package-tests.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  pytest:
+    name: "${{ matrix.os }} / Python ${{ matrix.python }}"
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: ubuntu-latest, python: "3.10"}
+          - {os: macos-latest, python: "3.13"}
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: python-package
+    env:
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install the package and test dependencies
+        run: python -m pip install ".[dev]"
+      - name: Run all Python tests
+        run: python -m pytest -q
