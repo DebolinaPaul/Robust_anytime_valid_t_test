@@ -1,0 +1,142 @@
+\section{Experiments}
+\label{sec:experiments}
+
+\subsection{Simulation Study}\label{sec:sim1}
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=\linewidth, height=0.4\linewidth]{JRSSB/images/power_vs_m_priors.pdf}
+    \caption{Empirical power of the Ville (top row) and extended-Ville (bottom row)
+    procedures against the prior location \(m\), for \(H_0:\theta=0\) against
+    \(H_1:\theta\neq0\) with \(\theta^\star=0.5\) and \(n\in\{20,50,100,150\}\).
+    %\(B=10{,}000\) data replicates and \(B_{\mathrm{cal}}=100{,}000\) calibration replicates. 
+    The dashed vertical line marks the well-specified location
+    \(m=\theta^\star\), the dotted horizontal line the level \(\alpha=0.1\), and the
+    dash-dotted black line in the bottom row the non-informative Lebesgue baseline.}
+    \label{fig:power_vs_m_priors}
+\end{figure}
+
+We illustrate the theory through a simulation study and visualise the empirical power vs prior location. Figure~1 reports the probability of rejection at time $n$, estimated from the same $10,000$ datasets across priors and calibrations. We generate $Y_i\stackrel{\mathrm{iid}}{\sim}N(0.5,1)$, set $\alpha=0.1$, and vary the prior location over $[-30,30]$. The Cauchy scale is $1/\sqrt{2}$; the Gaussian and Student-$t_5$ scales are one. We evaluate the Gaussian mixture analytically and the Cauchy and Student-$t_5$ mixtures by numerical integration. For each proper prior, we integrate the calibration function under the null law of $\arctan(T_2)$; for Lebesgue mixing, we use Proposition~1.
+
+Under reciprocal Ville calibration, power declines at large prior displacements. Under extended Ville calibration, the Cauchy and Student-$t_5$ curves approach the Lebesgue benchmark, although the approach need not be monotone. The Gaussian curve does not exhibit the same recovery. Section~S.2 of the Supplementary Material reports additional experiments.
+
+% We illustrate the theory through a simulation study and visualise the empirical power vs prior location. Throughout we set \(\sigma=1\), so the data generated from $\mathcal{N}(0.5, 1)$ coincides with the standardised effect size \(\theta^\star = 0.5\). Let us now consider the anytime-valid test of \(H_0:\theta=0\) against \(H_1:\theta\neq0\) at fixed sample size \(n\) with level \(\alpha = 0.1\), and consider \(n\in\{20,50,100,150\}\). For each prior \(\pi\) and each location \(m\) on the grid \(\mathcal M\) on \([-30, 30]\), we draw \(B=10{,}000\) datasets
+% \(Y_{1:n}^{(b)}\stackrel{\mathrm{iid}}{\sim}\mathcal N(\theta^\star,1)\)
+% and report the empirical Ville and extended-Ville rejection rates,
+% \(\widehat{\mathrm{pow}}^{V}_{n,\alpha}(m)\) and
+% \(\widehat{\mathrm{pow}}^{eV}_{n,\alpha}(m)\), defined as the fraction
+% of replicates for which the corresponding \(p\)-variable falls at or
+% below \(\alpha\).
+
+% % \begin{figure}
+% %     \centering
+% %     \includegraphics[width=\linewidth]{JRSSB/images/pvalue_vs_n_simulated.pdf}
+% %     \caption{Running anytime-valid \(p\)-values against sample size \(n\), on a
+% %     logarithmic vertical scale, for the Cauchy, Gaussian and Student-\(t_5\) priors
+% %     at prior locations \(m\in\{0.5,2,8,32\}\); one stream with \(\theta^\star=0.5\),
+% %     \(\alpha=0.05\). Solid curves give the extended-Ville and dashed curves the Ville
+% %     \(p\)-process, lighter shading corresponding to larger \(m\); the black curve is
+% %     the non-informative Lebesgue baseline and the dotted horizontal line the level
+% %     \(\alpha\). Both processes are evaluated at the running maximum of the wealth
+% %     process and are therefore non-increasing in \(n\). 
+% %     }
+% %     \label{fig:pvalue_vs_n_simulated}
+% % \end{figure}
+
+
+
+
+% We compare the proper priors Cauchy (with the Rouder-JZS default scale $\frac{1}{\sqrt{2}} \approx 0.707$), Gaussian (with $\sigma = 1$) and Student-\(t\) (with degrees of freedom $5$ and scale $=1$); the improper Lebesgue prior of Section~\ref{subsec:improper-prior} serves as a non-informative baseline in the extended-Ville. The marginal likelihoods \(M_n^{\Pi_m}\) admit no closed form for these priors and are computed by adaptive Gauss-Kronrod quadrature in \(\theta\) \citep{piessens2012quadpack}, while the calibration functions
+% \(g_0^{(m)}\) are obtained by Monte Carlo under \(\Prob_0\) with
+% \(B_{\mathrm{cal}}=100{,}000\) replicates. Note that the law of \(M_2^{\Pi_m}(Y_{1:2})\) under \(\Prob_0\) depends on \(m\), so the calibration must be recomputed across the grid; however a single \(\Prob_0\)-sample of pairs \((Y_1^{(j)},Y_2^{(j)})\) suffices for the entire grid, since \(M_2^{\Pi_m}(Y_1^{(j)},Y_2^{(j)})\) can be evaluated for every \(m\in\mathcal M\) on the same Monte Carlo draws. The Lebesgue baseline uses the closed-form derived in Proposition~\ref{thm:Mn-Leb}, so it has no Monte Carlo error. Figure~\ref{fig:power_vs_m_priors} shows that both the Ville and the extended-Ville procedure attain their maximum power near the true effect \(\theta^\star=0.5\) and gradually decreases when the prior-data conflict increases. The Ville eventually drops to $0$ while the extended Ville reverts back to the Lebesgue baseline, making it robust against the prior-data conflict. Section~S.2 of the Supplementary Material reports additional experiments along with comparison for Laplace and Horseshoe priors.
+
+
+
+\subsection{Application to DepMap gene-knockout data}
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=0.8\textwidth]
+{JRSSB/images/example_forest_and_evidence.pdf}
+\caption{Illustrative analysis with Myeloid held out. (a) Standardized mean Chronos scores for the source lineages and target, with marginal fixed-sample $95\%$ intervals obtained by noncentral-$t$ inversion under the Gaussian working model. (b) The running maximum of the Gaussian-prior log-evidence, $\log\max_{2\leq k\leq n}M_k$, in ascending \texttt{ModelID} order. (c) An enlargement of the first-crossing region: eVille rejects at $n=3$ and Ville at $n=7$. Both calibrations use the same evidence process. These crossings concern the ascending \texttt{ModelID} order; Table~\ref{tab:rpl38-stopping} reports averages over random orders.}
+\label{fig:rpl38-example}
+\end{figure}
+
+
+
+We analyse CRISPR gene-knockout data from DepMap Public 24Q4,
+using the files \texttt{CRISPRGeneEffect.csv} and
+\texttt{Model.csv} \citep{DepMap2024}. Each observation is a Chronos gene-effect score for a cancer cell line, with negative values indicating reduced cell growth
+following gene knockout \citep{dempster2021chronos}. We consider the gene RPL38, restrict the analysis to cell lines with recorded sex Female, and retain one cell line per \texttt{PatientID}. After excluding cancer lineages with fewer than ten observations, the analysis contains $415$ cell lines across $17$ lineages. We selected RPL38 and the female cohort during exploratory analysis. Following the within-lineage question considered by \citet{savage2024pancancer}, we test whether the mean Chronos score is negative after RPL38 knockout. Let $Y_{gi}$ denote the score for cell line $i$ in lineage $g$. Under the working model $Y_{gi}\stackrel{\mathrm{iid}}{\sim}N(\mu_g,\sigma_g^2)$, we test $H_{0,g}:\theta_g\geq0$ against $H_{1,g}:\theta_g<0$, where $\theta_g=\mu_g/\sigma_g$.
+
+%Here the scientific question is whether knockout of RPL38 reduce mean cell growth within a given lineage. Negative Chronos scores indicate reduced growth, so a positive mean is not evidence for the effect of interest. This motivates the lower-tailed hypothesis $H_{0,g}:\theta_g\geq0$ against $H_{1,g}:\theta_g<0$ with $Y_{gi}\stackrel{\mathrm{iid}}{\sim} N(\mu_g,\sigma_g^2)$ where $Y_{gi}$ denote the Chronos score for cell line $i$; following the within-lineage testing question studied by \citet{savage2024pancancer} in an anytime-valid setup. 
+
+We therefore restrict the mixing distribution to negative effects and compute its calibration at $\theta_g=0$. Under the Gaussian working model, zero is the least favourable value in the composite null, increasing the true effect above zero can only decrease the evidence for a negative effect. Calibration at zero thus controls the probability of ever rejecting throughout $H_{0,g}$; the argument is given in the Supplementary Material.
+
+%who used one-sample, one-sided $t$-tests to identify negative mean DepMap gene-effect scores within cancer lineages; here, we consider an anytime-valid version of this test.
+
+%For lineage $g$, let $Y_{gi}$ denote the Chronos score for cell line $i$. Under the working model $Y_{gi}\stackrel{\mathrm{iid}}{\sim} N(\mu_g,\sigma_g^2)$, we test $H_{0,g}:\theta_g\geq 0 \,\text{ against }\, H_{1,g}:\theta_g<0$, where $\theta_g=\frac{\mu_g}{\sigma_g}$. Thus, rejection indicates a negative mean gene-effect score within the lineage.
+
+%We hold out each lineage in turn and construct priors using the remaining $16$ lineages. For the Gaussian, Cauchy and Student-$t_5$ families, we fit location and scale by maximum likelihood to the source estimates $\widehat\theta_h=\bar Y_h/S_h$, giving each lineage equal weight. 
+%For the horseshoe family, we use marginal maximum likelihood to account for uncertainty in the source effect estimates. Writing $t_h=\sqrt{n_h}\widehat\theta_h$, the Gaussian sampling model gives $T_h\mid\theta_h \sim t_{n_h-1}(\sqrt{n_h}\theta_h)$. We assume a full real-line horseshoe distribution $p_{\mathrm{HS}}(\theta_h\mid m,s)$ for the latent source effects and numerically maximise
+% \[
+% \ell(m,s)
+% =
+% \sum_{h\ne g}
+% \log\left\{
+% \int_{\mathbb R}
+% f_{n_h-1,\sqrt{n_h}\theta}(t_h)
+% p_{\mathrm{HS}}(\theta\mid m,s)\,d\theta
+% \right\},
+% \]
+% where $f_{\nu,a}$ denotes the noncentral-$t$ density with $\nu$ degrees of freedom and noncentrality $a$. This adapts the marginal-likelihood approach to horseshoe hyperparameter estimation studied by \citet{vanderpas2017adaptive}. We optimise over $m\in\mathbb R$ and $s\geq10^{-4}$, using multiple starting values; no fitted scale reaches the lower bound. 
+%Each source lineage contributes one likelihood term, with its sample size determining the sampling uncertainty. All fitted distributions are then conditioned on $\theta<0$ and held fixed during target testing. The target observations are excluded from prior fitting.
+
+We hold out each lineage in turn and construct priors using the remaining $16$ lineages. Each source lineage contributes one standardized effect estimate, $\widehat\theta_h=\bar Y_h/S_h$, with equal weight. We fit Gaussian, Cauchy and Student-$t_5$ location-scale families by maximum likelihood, treating these estimates as observations. Each fitted distribution is then conditioned on $\theta<0$. The target observations are excluded from prior fitting.
+
+\begin{table}[t]
+\centering
+\caption{Mean first rejection times in observations, at $\alpha=0.05$.
+Each lineage uses the same 100 random orders for all methods. The upper
+panel weights the 17 lineages equally; the lower panel reports Myeloid
+alone. The illustrative ascending \texttt{ModelID} order is excluded.}
+\label{tab:rpl38-stopping}
+\small
+\begin{tabular}{lrr}
+\toprule
+Prior & Ville & eVille \\
+\midrule
+\multicolumn{3}{l}{\textit{All 17 eligible lineages}}\\
+Gaussian                       & 2.63 & 2.48 \\
+Student-$t_5$                  & 2.63 & 2.46 \\
+Cauchy (centred at 0, Rouder)  & 3.52 & 3.52 \\
+Cauchy (fitted)                & 2.65 & 2.47 \\
+Improper (Lebesgue)            &      & 2.53 \\
+\midrule
+\multicolumn{3}{l}{\textit{Myeloid ($N=15$)}}\\
+Gaussian                       & 3.82 & 3.61 \\
+Student-$t_5$                  & 3.78 & 3.51 \\
+Cauchy (centred at 0, Rouder)  & 4.30 & 4.30 \\
+Cauchy (fitted)                & 3.76 & 3.48 \\
+Improper (Lebesgue)            &      & 3.36 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\textwidth]
+{JRSSB/images/raw_stopping_times_all_lineages_no_laplace_no_horseshoe.pdf}
+\caption{Mean first rejection times for the Gaussian, fitted Cauchy and Student-$t_5$ priors across the $17$ held-out lineages. Segments join Ville and eVille means over 100 paired random observation orders per lineage. The fixed Rouder and Lebesgue benchmarks show eVille means; numbers in parentheses give target sample sizes. %The Horseshoe prior is fitted by constrained marginal maximum likelihood.
+}
+\label{fig:rpl38-stopping}
+\end{figure}
+
+
+
+We compare Ville and eVille at nominal level $\alpha=0.05$, with monitoring beginning at $n_0=2$. For each fitted prior, the two procedures use the same mixture evidence process and differ only in their rejection thresholds. We report both calibrations for the fixed Rouder prior, $\mathrm{Cauchy}(0,1/\sqrt{2})$ conditioned on $\theta<0$. For Lebesgue measure on $(-\infty,0)$, we report only its extended Ville calibration.
+%We also include eVille with Lebesgue measure on $(-\infty,0)$ and with the fixed Rouder prior, $\mathrm{Cauchy}(0,1/\sqrt{2})$ conditioned on $\theta<0$. The improper Lebesgue measure uses its separate extended-Ville calibration.
+
+For each target lineage, we generate $100$ random orders of the observations and use the same orders for every procedure. All procedures reject within the available observations in every evaluated random order. We therefore report the mean first rejection time directly. Figure~\ref{fig:rpl38-stopping} shows these means separately for each lineage, and Table~\ref{tab:rpl38-stopping} reports their equal-lineage averages and the results for Myeloid alone. These averages describe sensitivity to observation order, conditional on the observed data.
+
+Figure~\ref{fig:rpl38-example} illustrates prior-data conflict for the held-out Myeloid lineage. Its estimated standardized effect is $-3.65$, whereas the source-fitted Gaussian distribution has location $-7.74$ and scale $1.34$. In ascending \texttt{ModelID} order, eVille rejects after three observations and Ville after seven. Over the 100 random orders, the corresponding means are $3.61$ and $3.82$. The Lebesgue mean is $3.36$, showing that the fitted prior has lost its advantage for this target, although eVille still improves on Ville. Overall, the results indicate improvements in stopping time, although the majority of orders exhibit identical stopping times and the benefits occur mostly in the case of prior-data disagreement. %These results illustrate the benefit of the calibration under source-target disagreement. 

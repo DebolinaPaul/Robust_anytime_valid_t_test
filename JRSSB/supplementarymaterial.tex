@@ -1,0 +1,900 @@
+%% Supplementary material for submission to JRSSB.
+%% This file is standalone and uses the same OUP/RSS authoring template
+%% as the main manuscript.
+
+\documentclass[numsec,webpdf,modern,medium,namedate]{oup-authoring-template}
+
+\onecolumn
+
+\usepackage[doublespacing]{setspace}
+\usepackage[fontsize=12pt]{fontsize}
+
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xr-hyper} % before hyperref; omit if already loaded
+\externaldocument[main:]{JRSSB/main}
+% Theorem environments
+\theoremstyle{thmstyleone}
+\newtheorem{theorem}{Theorem}
+\newtheorem{assumption}[theorem]{Assumption}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{thmstyletwo}
+\newtheorem{remark}[theorem]{Remark}
+
+% Notation used in the supplement
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\Leb}{\mathrm{Leb}}
+\newcommand{\cN}{\mathcal{N}}
+% Prefix every numbered object with S, to distinguish the supplement
+\makeatletter
+\def\@S#1{S\@arabic#1}
+\makeatother
+% from the main article.
+\renewcommand{\thesection}{S.\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\renewcommand{\thesubsubsection}{\thesubsection.\arabic{subsubsection}}
+\renewcommand{\theequation}{S.\arabic{equation}}
+\renewcommand{\thetheorem}{S.\arabic{theorem}}
+\renewcommand{\thefigure}{S.\arabic{figure}}
+\renewcommand{\thetable}{S.\arabic{table}}
+\renewcommand{\thefootnote}{S\arabic{footnote}}
+
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Cov}{Cov}
+
+
+
+\begin{document}
+
+\journaltitle{Journal of the Royal Statistical Society Series B: Statistical Methodology}
+\DOI{DOI HERE}
+\copyrightyear{XXXX}
+\pubyear{XXXX}
+\access{Advance Access Publication Date: Day Month Year}
+\appnotes{Supplementary material}
+
+\firstpage{1}
+\pagenumbering{S}
+
+\title[Supplementary Material]{Supplementary Material for
+``Bayes-assisted anytime-valid $t$-tests for Gaussian means with
+unknown variance''}
+
+\author[$\ast$]{Debolina Paul}
+\author[]{Patrick Rebeschini}
+\author[]{Fran\c cois Caron}
+\authormark{Paul et al.}
+
+\address[1]{\orgdiv{Department of Statistics},
+  \orgname{University of Oxford},
+  \orgaddress{\street{24--29 St Giles}, \postcode{OX1 3LB},
+  \state{Oxford}, \country{UK}}}
+
+\corresp[$\ast$]{Address for correspondence. Name, institution, city,
+postcode, country. \href{mailto:email@example.com}{email@example.com}}
+
+\abstract{This supplementary material extends the prior-misspecification
+result in the main article to prior tails containing an exponential
+factor.  After suitable normalization, a prior shifted arbitrarily far
+from a fixed data-generating effect converges locally to an exponential
+tilt of Lebesgue measure.  Extended Ville calibration consequently
+converges to a directional, exponentially tilted benchmark.}
+
+\keywords{Anytime-valid inference; extended Ville inequality;
+prior misspecification; regular variation; sequential testing}
+
+\maketitle
+
+\section{Directional limits under exponentially modified prior tails}
+\label{supp:sec:exponential-tails}
+
+This section extends the recovery result in the main article to prior
+tails containing an exponential factor.  The limiting object is no
+longer necessarily the symmetric Lebesgue mixture.  Instead, the
+exponential rate in the tail survives as a directional exponential
+tilt of Lebesgue measure.  The regularly varying result in the main
+article is recovered by setting the exponential rates to zero.
+
+\subsection{Setup and exponentially tilted benchmarks}
+\label{supp:subsec:setup}
+
+Let $Y_1,Y_2,\ldots$ be independent observations from
+$\mathcal N(\mu,\sigma^2)$, and write
+$\theta^\star=\mu/\sigma$ for the standardized effect.  For $n\geq2$,
+define
+\begin{equation}
+\label{supp:eq:Un}
+  U_n
+  =
+  \frac{\sum_{i=1}^nY_i}
+       {\sqrt{\sum_{i=1}^nY_i^2}}.
+\end{equation}
+Whenever the first $n$ observations have positive sample variance,
+$|U_n|<\sqrt n$.
+
+Let $R_n\sim\chi_n$ and define
+\begin{equation}
+\label{supp:eq:hnu}
+  A_n(z)=\E[e^{zR_n}],
+  \qquad
+  h_n(\theta,u)
+  =
+  e^{-n\theta^2/2}A_n(u\theta),
+  \qquad
+  u\in(-\sqrt n,\sqrt n).
+\end{equation}
+Let $\pi$ be a baseline probability density on $\R$ and consider its
+location family
+\begin{equation}
+\label{supp:eq:shifted-prior}
+  \pi_m(\theta)=\pi(\theta-m),
+  \qquad m\in\R.
+\end{equation}
+The corresponding scale-invariant likelihood-ratio mixture is
+\begin{equation}
+\label{supp:eq:shifted-mixture}
+  M_{n,m}(u)
+  =
+  \int_{\R}h_n(\theta,u)\pi(\theta-m)\,\dd\theta,
+  \qquad
+  M_{n,m}=M_{n,m}(U_n).
+\end{equation}
+Its extended-Ville calibration and the associated fixed-time and
+running $p$-variables are
+\begin{align}
+  g_m(c)
+  &={}
+  \E_{0,1}\left[
+    \min\left\{1,\frac{M_{2,m}}{c}\right\}
+  \right],
+  \qquad c>0,
+  \label{supp:eq:gm}\\
+  P_{n,m}^{E}
+  &={}
+  g_m(M_{n,m}),
+  \qquad
+  \widetilde P_{n,m}^{E}
+  =
+  g_m\left(\max_{2\leq k\leq n}M_{k,m}\right),
+  \label{supp:eq:shifted-p-values}
+\end{align}
+where $g_m(0)=1$ and $g_m(\infty)=0$.
+
+For $\lambda\in\R$, define the $\sigma$-finite mixing measure
+\begin{equation}
+\label{supp:eq:tilted-measure}
+  \Pi_\lambda(\dd\theta)
+  =
+  e^{\lambda\theta}\,\dd\theta
+\end{equation}
+and the corresponding mixture
+\begin{equation}
+\label{supp:eq:tilted-mixture}
+  M_n^{(\lambda)}(u)
+  =
+  \int_{\R}h_n(\theta,u)e^{\lambda\theta}\,\dd\theta,
+  \qquad
+  M_n^{(\lambda)}=M_n^{(\lambda)}(U_n).
+\end{equation}
+The following elementary bound ensures that this integral is finite.
+
+\begin{lemma}[Gaussian envelope]
+\label{supp:lem:gaussian-envelope}
+For every $n\geq2$ and $u\in(-\sqrt n,\sqrt n)$, there exist constants
+$C_{n,u},\rho_{n,u}>0$ such that
+\begin{equation}
+\label{supp:eq:gaussian-envelope}
+  0\leq h_n(\theta,u)
+  \leq C_{n,u}e^{-\rho_{n,u}\theta^2},
+  \qquad \theta\in\R.
+\end{equation}
+Consequently, $M_n^{(\lambda)}(u)<\infty$ for every fixed
+$\lambda\in\R$.
+\end{lemma}
+
+\begin{proof}
+Using the density of $R_n$ and completing the square gives
+\[
+  A_n(u\theta)
+  =
+  c_n e^{u^2\theta^2/2}
+  \int_0^\infty
+    r^{n-1}e^{-(r-u\theta)^2/2}\,\dd r
+\]
+for a constant $c_n>0$.  Since
+$r^{n-1}\leq C_n\{ |r-u\theta|^{n-1}+|u\theta|^{n-1}\}$,
+\[
+  A_n(u\theta)
+  \leq
+  C_{n,u}'(1+|\theta|^{n-1})e^{u^2\theta^2/2}.
+\]
+It follows that
+\[
+  h_n(\theta,u)
+  \leq
+  C_{n,u}'(1+|\theta|^{n-1})
+  \exp\left\{-\frac{n-u^2}{2}\theta^2\right\}.
+\]
+Because $n-u^2>0$, the polynomial factor can be absorbed into a
+Gaussian with a smaller exponent, proving
+\eqref{supp:eq:gaussian-envelope}.  Multiplication by
+$e^{\lambda\theta}$ preserves integrability.
+\end{proof}
+
+Define the tilted calibration
+\begin{equation}
+\label{supp:eq:tilted-calibration}
+  g_\lambda(c)
+  =
+  \E_{0,1}\left[
+    \min\left\{1,\frac{M_2^{(\lambda)}}{c}\right\}
+  \right],
+  \qquad c>0,
+\end{equation}
+with $g_\lambda(0)=1$ and $g_\lambda(\infty)=0$, and set
+\begin{equation}
+\label{supp:eq:tilted-p-processes}
+  P_n^{(\lambda)}
+  =
+  g_\lambda\left(M_n^{(\lambda)}\right),
+  \qquad
+  \widetilde P_n^{(\lambda)}
+  =
+  g_\lambda\left(
+    \max_{2\leq k\leq n}M_k^{(\lambda)}
+  \right).
+\end{equation}
+These are the extended-Ville calibrated $p$-processes associated with
+the exponentially tilted mixing measure.  At $\lambda=0$,
+\begin{equation}
+\label{supp:eq:lambda-zero}
+  M_n^{(0)}=M_n^{\Leb},
+  \qquad
+  g_0=g_{\Leb},
+  \qquad
+  P_n^{(0)}=P_n^{\Leb}.
+\end{equation}
+
+The tilted mixture has an explicit representation.  Tonelli's theorem
+and the Gaussian integral give
+\begin{equation}
+\label{supp:eq:tilted-mixture-expectation}
+  M_n^{(\lambda)}(u)
+  =
+  \sqrt{\frac{2\pi}{n}}
+  e^{\lambda^2/(2n)}
+  \E\left[
+    \exp\left\{
+      \frac{u^2R_n^2}{2n}
+      +
+      \frac{\lambda uR_n}{n}
+    \right\}
+  \right].
+\end{equation}
+Equivalently, writing $D_{-n}$ for the parabolic cylinder function,
+\begin{align}
+  M_n^{(\lambda)}(u)
+  &={}
+  \sqrt{\frac{2\pi}{n}}
+  \left(1-\frac{u^2}{n}\right)^{-n/2}
+  \exp\left\{
+    \frac{\lambda^2}{2n}
+    +
+    \frac{\lambda^2u^2}{4n(n-u^2)}
+  \right\}
+  \nonumber\\
+  &\quad\times
+  \frac{
+    D_{-n}\left(
+      -\dfrac{\lambda u}{\sqrt{n(n-u^2)}}
+    \right)
+  }{
+    D_{-n}(0)
+  }.
+\label{supp:eq:tilted-mixture-closed-form}
+\end{align}
+In particular,
+$M_n^{(-\lambda)}(u)=M_n^{(\lambda)}(-u)$, displaying the directional nature of the benchmark.
+
+\subsection{Directional recovery theorem}
+\label{supp:subsec:directional-recovery}
+
+\begin{assumption}[Prior tails with an exponential factor]
+\label{supp:ass:exponential-tails}
+There exist $\kappa_+,\kappa_-\geq0$,
+$\beta_+,\beta_-\in\R$, and positive slowly varying functions
+$L_+$ and $L_-$ such that, as $x\to\infty$,
+\begin{equation}
+\label{supp:eq:exponential-tail-assumption}
+  \pi(x)
+  \sim
+  e^{-\kappa_+x}x^{-\beta_+}L_+(x),
+  \qquad
+  \pi(-x)
+  \sim
+  e^{-\kappa_-x}x^{-\beta_-}L_-(x).
+\end{equation}
+\end{assumption}
+
+When $\kappa_+=0$ or $\kappa_-=0$, properness of $\pi$ imposes the
+corresponding integrability condition on the polynomial and slowly
+varying factors.  The regularly varying assumption in the main article
+is recovered by taking $\kappa_+=\kappa_-=0$ and
+$\beta_+=\beta_-=\beta>1$.
+
+For $s\in\{-1,+1\}$, define the directional exponential rate
+\begin{equation}
+\label{supp:eq:directional-lambda}
+  \lambda_s
+  =
+  \begin{cases}
+    \kappa_-, & s=+1,\\
+    -\kappa_+, & s=-1.
+  \end{cases}
+\end{equation}
+Thus $s=+1$ corresponds to $m\to+\infty$, which probes the left tail
+of $\pi$, whereas $s=-1$ corresponds to $m\to-\infty$, which probes
+the right tail.  Let
+\begin{equation}
+\label{supp:eq:directional-scale}
+  a_m
+  =
+  \pi_m(0)
+  =
+  \pi(-m).
+\end{equation}
+Under Assumption~\ref{supp:ass:exponential-tails},
+\begin{equation}
+\label{supp:eq:directional-scale-asymptotics}
+  a_m
+  \sim
+  \begin{cases}
+    e^{-\kappa_-m}m^{-\beta_-}L_-(m),
+      &m\to+\infty,\\[3pt]
+    e^{-\kappa_+|m|}|m|^{-\beta_+}L_+(|m|),
+      &m\to-\infty.
+  \end{cases}
+\end{equation}
+
+\begin{theorem}[Directional recovery under exponentially modified tails]
+\label{supp:thm:exponential-tail-recovery}
+Fix $s\in\{-1,+1\}$ and write $m=sr$, with $r\to\infty$.  Let
+$n\geq2$ and fix a dataset $y_{1:n}$ with positive sample variance, so
+that
+\begin{equation}
+\label{supp:eq:fixed-un}
+  u_n
+  =
+  \frac{\sum_{i=1}^ny_i}
+       {\sqrt{\sum_{i=1}^ny_i^2}}
+  \in(-\sqrt n,\sqrt n).
+\end{equation}
+Under Assumption~\ref{supp:ass:exponential-tails},
+\begin{align}
+  \frac{M_{n,sr}}{a_{sr}}
+  &\longrightarrow
+  M_n^{(\lambda_s)},
+  \label{supp:eq:evidence-directional-limit}\\
+  g_{sr}(a_{sr}c)
+  &\longrightarrow
+  g_{\lambda_s}(c),
+  \qquad c>0,
+  \label{supp:eq:calibration-directional-limit}\\
+  P_{n,sr}^{E}
+  =
+  g_{sr}(M_{n,sr})
+  &\longrightarrow
+  g_{\lambda_s}\left(M_n^{(\lambda_s)}\right)
+  =
+  P_n^{(\lambda_s)}.
+  \label{supp:eq:p-directional-limit}
+\end{align}
+If every prefix $y_{1:k}$, $2\leq k\leq n$, has positive sample
+variance, then also
+\begin{equation}
+\label{supp:eq:running-directional-limit}
+  \widetilde P_{n,sr}^{E}
+  \longrightarrow
+  \widetilde P_n^{(\lambda_s)}.
+\end{equation}
+\end{theorem}
+
+The theorem shows that extended Ville calibration does not remove the
+exponential tail rate.  Under $m\to+\infty$, the limiting mixing
+measure is $e^{\kappa_-\theta}\dd\theta$; under $m\to-\infty$, it is
+$e^{-\kappa_+\theta}\dd\theta$.  The directional benchmark reduces to
+Lebesgue measure only when the relevant exponential rate is zero.
+
+\begin{corollary}[Laplace location priors]
+\label{supp:cor:laplace}
+Let
+\begin{equation}
+\label{supp:eq:laplace-density}
+  \pi(z)
+  =
+  \frac{1}{2b}e^{-|z|/b},
+  \qquad b>0.
+\end{equation}
+Then
+\begin{equation}
+\label{supp:eq:laplace-scale}
+  a_m
+  =
+  \frac{1}{2b}e^{-|m|/b},
+\end{equation}
+and, for every fixed dataset satisfying the conditions of
+Theorem~\ref{supp:thm:exponential-tail-recovery},
+\begin{align}
+  \frac{M_{n,m}}{a_m}
+  &\longrightarrow M_n^{(1/b)},
+  &
+  P_{n,m}^{E}
+  &\longrightarrow P_n^{(1/b)},
+  &&m\to+\infty,
+  \label{supp:eq:laplace-positive-limit}\\
+  \frac{M_{n,m}}{a_m}
+  &\longrightarrow M_n^{(-1/b)},
+  &
+  P_{n,m}^{E}
+  &\longrightarrow P_n^{(-1/b)},
+  &&m\to-\infty.
+  \label{supp:eq:laplace-negative-limit}
+\end{align}
+Thus a Laplace prior has a nondegenerate but directional fallback,
+rather than the symmetric Lebesgue fallback obtained for regularly
+varying tails.
+\end{corollary}
+
+\subsection{Proofs}
+\label{supp:subsec:proofs}
+
+\begin{proof}[Proof of Theorem~\ref{supp:thm:exponential-tail-recovery}]
+Fix $s\in\{-1,+1\}$.  To simplify notation, let
+\[
+  (\kappa,\beta,L)
+  =
+  \begin{cases}
+    (\kappa_-,\beta_-,L_-), &s=+1,\\
+    (\kappa_+,\beta_+,L_+), &s=-1,
+  \end{cases}
+  \qquad
+  \lambda_s=s\kappa.
+\]
+For $x>0$, define
+\[
+  f_s(x)=\pi(-sx),
+  \qquad
+  q_s(x)=e^{\kappa x}f_s(x).
+\]
+Assumption~\ref{supp:ass:exponential-tails} gives
+\[
+  q_s(x)\sim x^{-\beta}L(x),
+  \qquad x\to\infty,
+\]
+so $q_s$ is regularly varying with index $-\beta$.  Moreover,
+\begin{equation}
+\label{supp:eq:tail-ratio-proof}
+  a_{sr}=f_s(r),
+  \qquad
+  \frac{\pi(\theta-sr)}{a_{sr}}
+  =
+  \frac{f_s(r-s\theta)}{f_s(r)}
+  =
+  e^{s\kappa\theta}
+  \frac{q_s(r-s\theta)}{q_s(r)}.
+\end{equation}
+For every fixed $R<\infty$, the uniform convergence theorem for
+regularly varying functions \citep[Theorem~1.2.1]{Bingham1987} yields
+\begin{equation}
+\label{supp:eq:local-exponential-shape}
+  \sup_{|\theta|\leq R}
+  \left|
+    \frac{\pi(\theta-sr)}{a_{sr}}
+    -e^{\lambda_s\theta}
+  \right|
+  \longrightarrow0.
+\end{equation}
+
+We first prove the evidence limit.  Fix $R>0$ and, for $r>2R$,
+decompose
+\begin{align}
+  \frac{M_{n,sr}(u)}{a_{sr}}
+  &={}
+  \int_{|\theta|\leq R}
+    h_n(\theta,u)
+    \frac{\pi(\theta-sr)}{a_{sr}}\,\dd\theta
+  \nonumber\\
+  &\quad+
+  \int_{R<|\theta|\leq r/2}
+    h_n(\theta,u)
+    \frac{\pi(\theta-sr)}{a_{sr}}\,\dd\theta
+  \nonumber\\
+  &\quad+
+  \int_{|\theta|>r/2}
+    h_n(\theta,u)
+    \frac{\pi(\theta-sr)}{a_{sr}}\,\dd\theta
+  \nonumber\\
+  &=:
+  I_{1,s}(R,r)+I_{2,s}(R,r)+I_{3,s}(r).
+\label{supp:eq:three-part-decomposition}
+\end{align}
+By \eqref{supp:eq:local-exponential-shape},
+\begin{equation}
+\label{supp:eq:I1-limit}
+  I_{1,s}(R,r)
+  \longrightarrow
+  \int_{|\theta|\leq R}
+    h_n(\theta,u)e^{\lambda_s\theta}\,\dd\theta.
+\end{equation}
+On $|\theta|\leq r/2$, the ratio $(r-s\theta)/r$ lies in
+$[1/2,3/2]$.  The uniform convergence theorem, applied to $q_s$,
+therefore gives a constant $C_\star<\infty$ such that, for all
+sufficiently large $r$,
+\[
+  \frac{q_s(r-s\theta)}{q_s(r)}
+  \leq C_\star,
+  \qquad |\theta|\leq r/2.
+\]
+Using \eqref{supp:eq:tail-ratio-proof},
+\begin{equation}
+\label{supp:eq:I2-bound}
+  I_{2,s}(R,r)
+  \leq
+  C_\star
+  \int_{|\theta|>R}
+    h_n(\theta,u)e^{\kappa|\theta|}\,\dd\theta.
+\end{equation}
+Lemma~\ref{supp:lem:gaussian-envelope} makes the last integrand
+integrable, and hence the upper bound tends to zero as $R\to\infty$.
+
+For the final term, properness of $\pi$ gives
+\begin{equation}
+\label{supp:eq:I3-bound}
+  I_{3,s}(r)
+  \leq
+  a_{sr}^{-1}
+  \sup_{|\theta|>r/2}h_n(\theta,u).
+\end{equation}
+By Lemma~\ref{supp:lem:gaussian-envelope}, the supremum is bounded by
+$C_{n,u}e^{-\rho_{n,u}r^2/4}$.  Moreover, for every $\varepsilon>0$,
+Potter's bound \citep[Theorem~1.5.6]{Bingham1987} and
+Assumption~\ref{supp:ass:exponential-tails} imply
+\begin{equation}
+\label{supp:eq:scale-inverse-bound}
+  a_{sr}^{-1}
+  =
+  O\left(e^{\kappa r}r^{|\beta|+\varepsilon}\right).
+\end{equation}
+Consequently,
+\begin{equation}
+\label{supp:eq:I3-limit}
+  I_{3,s}(r)
+  =
+  O\left(
+    e^{\kappa r}r^{|\beta|+\varepsilon}
+    e^{-\rho_{n,u}r^2/4}
+  \right)
+  \longrightarrow0.
+\end{equation}
+Combining \eqref{supp:eq:I1-limit}--\eqref{supp:eq:I3-limit} and then
+letting $R\to\infty$ proves
+\[
+  \frac{M_{n,sr}(u)}{a_{sr}}
+  \longrightarrow
+  \int_{\R}h_n(\theta,u)e^{\lambda_s\theta}\,\dd\theta
+  =
+  M_n^{(\lambda_s)}(u),
+\]
+which is \eqref{supp:eq:evidence-directional-limit}.
+
+Under the null, $|U_2|<\sqrt2$ almost surely.  Applying the preceding
+limit with $n=2$ and $u=U_2$ gives
+\[
+  \frac{M_{2,sr}}{a_{sr}}
+  \longrightarrow
+  M_2^{(\lambda_s)}
+  \qquad
+  \Prob_{0,1}\text{-almost surely}.
+\]
+For every $c>0$, bounded convergence therefore gives
+\begin{align}
+  g_{sr}(a_{sr}c)
+  &={}
+  \E_{0,1}\left[
+    \min\left\{
+      1,
+      \frac{M_{2,sr}}{a_{sr}c}
+    \right\}
+  \right]
+  \nonumber\\
+  &\longrightarrow
+  \E_{0,1}\left[
+    \min\left\{
+      1,
+      \frac{M_2^{(\lambda_s)}}{c}
+    \right\}
+  \right]
+  =
+  g_{\lambda_s}(c),
+\label{supp:eq:calibration-limit-proof}
+\end{align}
+proving \eqref{supp:eq:calibration-directional-limit}.
+
+For the fixed dataset, put
+\[
+  c_r=\frac{M_{n,sr}}{a_{sr}},
+  \qquad
+  c=M_n^{(\lambda_s)}.
+\]
+Then $c_r\to c\in(0,\infty)$.  Since every $g_{sr}$ is
+non-increasing, for $\varepsilon\in(0,c)$ and all sufficiently large
+$r$,
+\[
+  g_{sr}\left(a_{sr}(c+\varepsilon)\right)
+  \leq
+  g_{sr}(a_{sr}c_r)
+  \leq
+  g_{sr}\left(a_{sr}(c-\varepsilon)\right).
+\]
+Applying \eqref{supp:eq:calibration-directional-limit} to the outer
+terms and then letting $\varepsilon\downarrow0$ gives
+\[
+  g_{sr}(M_{n,sr})
+  \longrightarrow
+  g_{\lambda_s}\left(M_n^{(\lambda_s)}\right),
+\]
+because $g_{\lambda_s}$ is continuous on $(0,\infty)$.  This proves
+\eqref{supp:eq:p-directional-limit}.  If every prefix has positive
+sample variance, the evidence limit holds for each $k=2,\ldots,n$.
+Taking the maximum over this finite set and repeating the same
+monotonicity argument proves
+\eqref{supp:eq:running-directional-limit}.
+\end{proof}
+
+\begin{proof}[Derivation of
+\eqref{supp:eq:tilted-mixture-expectation} and
+\eqref{supp:eq:tilted-mixture-closed-form}]
+Tonelli's theorem and the Gaussian integral give
+\begin{align}
+  M_n^{(\lambda)}(u)
+  &={}
+  \E\left[
+    \int_{\R}
+    \exp\left\{
+      -\frac{n\theta^2}{2}
+      +(uR_n+\lambda)\theta
+    \right\}\,\dd\theta
+  \right]
+  \nonumber\\
+  &={}
+  \sqrt{\frac{2\pi}{n}}
+  \E\left[
+    \exp\left\{
+      \frac{(uR_n+\lambda)^2}{2n}
+    \right\}
+  \right],
+\label{supp:eq:gaussian-integral-derivation}
+\end{align}
+which is \eqref{supp:eq:tilted-mixture-expectation}.  To obtain
+\eqref{supp:eq:tilted-mixture-closed-form}, use the density of $R_n$
+and the identity
+\begin{equation}
+\label{supp:eq:parabolic-cylinder-identity}
+  \int_0^\infty
+  t^{\nu-1}e^{-t^2/2-zt}\,\dd t
+  =
+  \Gamma(\nu)e^{z^2/4}D_{-\nu}(z),
+  \qquad \nu>0.
+\end{equation}
+After the change of variables
+$t=\sqrt{1-u^2/n}\,R_n$, this gives the stated formula.  The
+normalizing identity
+\begin{equation}
+\label{supp:eq:parabolic-cylinder-zero}
+  D_{-n}(0)
+  =
+  \frac{2^{-n/2}\sqrt\pi}{\Gamma((n+1)/2)}
+\end{equation}
+and Legendre's duplication formula ensure that the expression reduces
+to $M_n^{\Leb}(u)$ when $\lambda=0$.
+\end{proof}
+
+
+
+\section{Additional experimental results}
+\label{sec:supp-sim}
+
+\subsection{Prior location: Laplace and horseshoe priors}\label{sec:supp-laplace}
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=\linewidth, height=0.4\linewidth]{images/supp_power_vs_m_laplace.pdf}
+    \caption{Plot of Empirical power of the Ville (top row) and extended-Ville (bottom row) vs prior location parameter \(m\), with the Laplace prior (unit scale) added to the three priors of Section~\ref{main:sec:sim1}; true data parameter \(\theta^\star=0.5\), sample sizes \(n\in\{20,50,100,150\}\). Each panel uses \(B=10{,}000\) data replicates and \(B_{\mathrm{cal}}=100{,}000\) calibration replicates. The dashed vertical line marks the well-specified location \(m=\theta^\star\); the dotted horizontal line marks the level of significance \(\alpha=0.1\); the dash-dotted black line in the bottom row marks the non-informative Lebesgue extended-Ville baseline, and the dashed green lines mark the two directional limits \(P^{(1/b)}\) and \(P^{(-1/b)}\) of Corollary~\ref{supp:cor:laplace}.}
+    \label{fig:supp_laplace}
+\end{figure}
+
+We now illustrate Theorem~\ref{supp:thm:exponential-tail-recovery} on the exponentially tailed case, retaining the design of Section~\ref{main:sec:sim1} throughout and adding the Laplace prior \(\pi(z)=(2b)^{-1}e^{-|z|/b}\) at unit scale \(b=1\). The limiting benchmarks \(M_n^{(\pm 1/b)}\) are improper mixtures against \(e^{\pm\theta/b}\dd\theta\) and are computed by the same adaptive Gauss--Kronrod quadrature in \(\theta\) \citep{piessens2012quadpack} used for the proper priors, with the tilt supplied as the mixing log-density and \(m=0\); their calibrations \(g^{\pm}\) are obtained by Monte Carlo under \(\Prob_0\) on the same \(B_{\mathrm{cal}}=100{,}000\) draws of \((Y_1,Y_2)\). Figure~\ref{fig:supp_laplace} shows that the Laplace extended-Ville power does not revert to the Lebesgue baseline as the prior is pushed away, but settles instead at the two distinct directional limits, which differ from each other and from the baseline because the sign of the surviving exponential rate records the direction in which the prior was displaced. This is the behaviour predicted by Corollary~\ref{supp:cor:laplace} and separates the exponential tails from the polynomial tails of the main article, for which the fallback is symmetric.
+
+\subsection{Sensitivity to the prior scale}\label{sec:supp-scale}
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=\linewidth, height=0.4\linewidth]{images/supp_power_vs_scale.pdf}
+    \caption{Plot of Empirical power of the Ville (top row) and extended-Ville (bottom row) vs prior scale \(r\), on a logarithmic horizontal axis, for the zero-centred priors \(m=0\); true data parameter \(\theta^\star=0.5\), sample sizes \(n\in\{20,50,100,150\}\), \(B=10{,}000\) data replicates and \(B_{\mathrm{cal}}=100{,}000\) calibration replicates. The dotted horizontal line marks the level of significance \(\alpha=0.1\) and the dash-dotted black line in the bottom row the non-informative Lebesgue extended-Ville baseline.}
+    \label{fig:supp_scale}
+\end{figure}
+
+The location sweep of Section~\ref{main:sec:sim1} holds the prior shape and width fixed and varies only the centre; here we hold the centre at the origin and vary the width, so that the prior is correctly located. For each family we take the unit-scale density \(\pi\) and its rescalings \(\pi_r(\theta)=r^{-1}\pi(\theta/r)\), with \(r\) on a logarithmic grid on \([0.1,20]\), and recompute the calibration for every \((\pi,r)\), the law of \(M_2^{\Pi_r}\) under \(\Prob_0\) depending on the scale as it does on the location. Figure~\ref{fig:supp_scale} shows that both procedures lose power as \(r\) grows, the prior mass being spread over effect sizes the data exclude, and that the extended-Ville procedure again degrades to the Lebesgue baseline rather than to zero. The loss is slower for the polynomial-tailed families than for the Gaussian. %What governs the fallback is the weight the prior retains near the truth once it has been flattened, and a heavy tail retains more of it.
+
+
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{JRSSB/images/pvalue_vs_n_simulated_supplement.png}
+       
+    \caption{Running minimum \(p\)-values,
+    \(\widetilde P_n=\min_{2\leq k\leq n}P_k\), for Ville and eVille
+    along one fixed trajectory of independent \(N(0.5,1)\)
+    observations, \(2\leq n\leq300\). The same observations are used
+    for all five prior families and all prior locations
+    \(m\in\{0.5,2,8,32\}\). The horizontal reference line marks
+    \(\alpha=0.05\); the first crossing gives the rejection time
+    for that trajectory.}
+    \label{fig:supp-running-pvalues}
+\end{figure}
+
+\subsection{Running \(p\)-values along a single trajectory}
+\label{sec:supp-running-pvalues}
+
+The preceding figures report rejection probabilities at fixed sample
+sizes. Figure~\ref{fig:supp-running-pvalues} instead follows the
+evidence as observations accumulate along one simulated trajectory.
+For each prior and location, Ville and eVille use the same evidence
+process, so any difference between the two curves is due to calibration.
+
+\begin{figure}[!ht]
+    \centering
+    \includegraphics[width=\linewidth]{images/raw_stopping_times_all_lineages.pdf}
+    \caption{Mean first rejection times at \(\alpha=0.05\) for RPL38
+    across the 17 held-out cancer lineages. Each panel corresponds
+    to one of the five fitted priors. Within each lineage, all methods
+    use the same 100 random orders of the target observations.
+    Segments join the eVille and Ville means for the fitted prior;
+    the remaining symbols show the eVille means for the fixed Rouder
+    prior and the one-sided Lebesgue benchmark. Numbers in parentheses
+    give the target sample sizes.}
+    \label{fig:supp-depmap-all-priors}
+\end{figure}
+
+\subsection{Additional results for the DepMap experiment}
+The Gaussian, Cauchy and Student-$t_5$ fits are described in the main paper. We likewise fit the Laplace location and scale by maximum likelihood to the 16 source-lineage effect estimates. For the horseshoe prior, we account for uncertainty in each source estimate through
+\[
+T_h=\sqrt{n_h}\,\bar Y_h/S_h,\qquad
+T_h\mid\theta_h\sim t_{n_h-1}(\sqrt{n_h}\,\theta_h),
+\qquad
+\theta_h=m+s\lambda_h Z_h,
+\]
+where $\lambda_h$ has a standard half-Cauchy distribution and $Z_h\sim N(0,1)$ independently. We integrate out each $\theta_h$ and maximise the sum of the source log marginal likelihoods over $(m,\log s)$ using Nelder-Mead from multiple starting values, subject to $s\geq10^{-4}$. No fit attained this lower bound. We fit each family on the real line and then condition on $\theta<0$ for the held-out test.
+
+Figure~\ref{fig:supp-depmap-all-priors} extends the comparison in the main paper to the Laplace and horseshoe priors. For Myeloid, the mean first rejection times over the $100$ random orders were $3.52$ for eVille and $3.71$ for Ville under the Laplace prior, and $3.76$ and $4.03$, respectively, under the horseshoe prior.
+
+
+
+\section{Other \texorpdfstring{$t$}{t}-testing problems}
+The construction of the main article uses the scale only through the invariant reduction, so our method applies whenever the nuisance parameters can be removed by a location-scale group, leaving a scalar standardised effect and an unknown scale. We describe the main cases below.
+
+Table~\ref{tab:supp-scope} summarises which problems are covered. Throughout, $T$ denotes
+the relevant $t$-statistic, $\nu$ its degrees of freedom, and $q$ the information about the
+effect, so that the noncentrality is $\sqrt q\,\delta$ for a standardised effect $\delta$.
+Every case in the table for which the answer is yes uses
+\begin{equation}
+L_{\delta}
+=e^{-q\delta^{2}/2}\,A_{\nu+1}\!\left(\frac{\sqrt q\,\delta\,T}{\sqrt{\nu+T^{2}}}\right)
+=\frac{f_{\mathrm{nct}}(T;\nu,\sqrt q\,\delta)}{f_{t}(T;\nu)},
+\label{eq:supp-LR}
+\end{equation}
+Here $A_{\nu+1}$ is the moment generating function of a $\chi_{\nu+1}$ variable. In the pooled and regression settings, we take the design sequence to be fixed, or condition on a design sequence independent of the Gaussian errors. Under this assumption, \eqref{eq:supp-LR} is the likelihood ratio in the invariant filtration. We begin monitoring at a time $n_0$ for which $q_{n_0}>0$ and $\nu_{n_0}\geq1$, and calibrate using the null distribution of the mixture at that time. For one-sample and paired tests, $n_0=2$ suffices, with $n$ counting completed pairs in the paired case.
+%with $A_{\nu+1}$ the moment generating function of a $\chi_{\nu+1}$ variable, and then mixes and calibrates exactly as in Section~2. The one-sample test of the main article is $q=n$, $\nu=n-1$, for which \eqref{eq:supp-LR} is $(2)$. Only $q$ and $\nu$ change from one case to the next.
+
+\begin{table}[ht] 
+\centering 
+\small 
+\setlength{\tabcolsep}{6pt} \renewcommand{\arraystretch}{1.35} 
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.27\textwidth} >{\centering\arraybackslash}p{0.14\textwidth} >{\raggedright\arraybackslash}p{0.49\textwidth}@{}} \toprule \textbf{Test} & \textbf{Covered} & \textbf{Reduction / justification} \\ 
+\midrule 
+One-sample $t$ & Yes & $q=n$, $\nu=n-1$; this is the main construction. \\[2pt] Paired $t$ & Yes & Apply the one-sample construction to the within-pair differences. \\[2pt] 
+
+Pooled two-sample $t$ & Yes & $q=n_Xn_Y/N$, $\nu=N-2$. \\[2pt] 
+
+Regression or ANCOVA coefficient & Yes & $q=x^\top R_Zx$, $\nu=n-\rank(Z)-1$. \\[2pt] 
+
+Pairwise contrasts with equal variances & Yes & Apply one $p$-process per contrast, with appropriate multiplicity correction. \\[2pt] 
+
+One-sided $t$ & Yes & Use a prior supported on the corresponding half-line. \\[2pt] Welch unequal-variance $t$ & Not directly & Two unknown scales; see \S\ref{sec:supp-welch}. \\[2pt] 
+
+Nonnormal robust $t$ & No & The martingale property relies on the Gaussian model. \\ 
+\bottomrule 
+\end{tabular} 
+\caption{Scope of the proposed construction for common $t$-testing problems.} \label{tab:supp-scope} 
+\end{table}
+
+
+
+\subsection{Paired samples}
+For paired observations $(X_i,Y_i)$, define the within-pair difference $D_i=X_i-Y_i$. If the pairs are i.i.d.\ and jointly Gaussian then
+$D_i\sim\cN(\Delta,\tau^{2})$ where $\Delta=\mu_X-\mu_Y$ and $\tau^{2}=\sigma_X^{2}+\sigma_Y^{2}-2\Cov(X_i,Y_i)$. Thus, the paired $t$-statistic is exactly the usual one-sample $t$-statistic applied to the differences. In particular, $q=n$ and $\nu=n-1$, so all of the results in the main article apply directly after replacing $Y_i$ by $D_i$ and no additional proof is needed.
+
+There is, however, one important point concerning the parameter on which the prior is placed. The relevant standardised effect is $\delta_{\mathrm{pair}}=\frac{\Delta}{\tau}$, that is, the mean difference divided by the standard deviation of the within-pair differences. This is generally different from standardizing by the standard deviation of either margin, because the variance of the difference also depends on the within-pair covariance. Consequently, any prior information specified in terms of the marginal means and variances must be converted to the corresponding prior on $\delta_{\mathrm{pair}}$ before it is used. Finally, in a sequential setting, evidence should be updated only when a complete pair has been observed.
+
+
+
+\subsection{Pooled two-sample and regression coefficients}
+Let $X_1,\dots,X_{n_X}\sim\cN(\mu_X,\sigma^{2})$ and
+$Y_1,\dots,Y_{n_Y}\sim\cN(\mu_Y,\sigma^{2})$ be independent with a common variance, write
+$N=n_X+n_Y$ and $\delta=(\mu_X-\mu_Y)/\sigma$. Testing $\mu_X=\mu_Y$ is testing $\beta=0$ in
+$W_i=\alpha+\beta G_i+\sigma\varepsilon_i$, where $G_i$ indicates group $X$. Removing the
+intercept gives $G_i-\bar G$, whose squared norm is
+\[
+q_N=n_X\Bigl(\tfrac{n_Y}{N}\Bigr)^{2}+n_Y\Bigl(\tfrac{n_X}{N}\Bigr)^{2}=\frac{n_Xn_Y}{N},
+\qquad\text{equivalently}\qquad \frac1{q_N}=\frac1{n_X}+\frac1{n_Y},
+\]
+and the residual degrees of freedom are $\nu_N=N-2$. The statistic
+$T_N=(\bar X-\bar Y)/\{S_p(1/n_X+1/n_Y)^{1/2}\}$ is the ordinary pooled statistic, so \eqref{eq:supp-LR} applies with these $q_N$ and $\nu_N$. Monitoring may begin at $N_0\geq3$, provided both groups are represented. Conditional on the design, $q_{N_0}$ is fixed and $T_{N_0}\sim t_{N_0-2}$ under the null, so the calibration is a one-dimensional integral with respect to this $t$ distribution.
+%Under the null $T_N\sim t_{N-2}$, so the calibration $g$ is again a one-dimensional integral.
+
+The Lebesgue mixture is
+\[
+M_N^{\Leb}=\sqrt{\frac{2\pi}{q_N}}\left(1+\frac{T_N^{2}}{N-2}\right)^{(N-1)/2},
+\]
+the exponent being $(\nu_N+1)/2$, as in Proposition~\ref{main:thm:Mn-Leb} where $\nu=n-1$ gives $n/2$.
+
+The same substitution covers a coefficient in a Gaussian linear model
+$Y=Z\gamma+x\beta+\sigma\varepsilon$ with $\delta=\beta/\sigma$: take
+$q=x^\top R_Zx$ with $R_Z=I-Z(Z^\top Z)^{-1}Z^\top$, and $\nu=n-\rank(Z)-1$. We assume that $Z$ has full column rank at each monitored time. Thus monitoring requires $n_0\geq\operatorname{rank}(Z_{n_0})+2$ and $x_{n_0}^{\top}R_{Z_{n_0}}x_{n_0}>0$. This gives ANCOVA treatment effects, regression-adjusted comparisons, and any prespecified contrast in an analysis of variance with a common variance. For $K$ contrasts, each $p$-process is anytime-valid on its own, but the smallest of them is not; rejecting when $P_{j,n}\le\alpha/K$ is valid, and sharper anytime-valid multiple-testing procedures exist but are outside the present construction.
+
+The recovery argument also applies at each fixed monitoring time. Write $u=\sqrt q\,T/\sqrt{\nu+T^2}$, so that $u^2<q$ whenever the residual variance is positive. For $u^2<\eta<q$, Young's inequality and the moment generating function of $\chi^2_{\nu+1}$ give
+\[
+L_\delta \leq \left(1-\frac{u^2}{\eta}\right)^{-(\nu+1)/2} \exp\!\left\{-\frac{q-\eta}{2}\delta^2\right\}.
+\]
+This Gaussian envelope supplies the tail bound used in the proof of Theorem~\ref{main:thm:recovery}. Under the same regular-variation assumptions, the extended Ville $p$-value therefore converges to the Lebesgue benchmark for the corresponding design.
+% Theorem~4 also transfers. Since the residual variance is positive, $|\sqrt q\,T|/\sqrt{\nu+T^{2}}<\sqrt q$, which gives the envelope of Lemma~1 with $n$ replaced by $q$, the argument of Appendix~B then goes through verbatim, and
+% $M_{n,m}/\pi(-m)\to M_n^{\Leb}$ with the extended-Ville $p$-value converging to the non-informative $p$-value of the corresponding problem.
+
+\subsection{One-sided alternatives}
+Let us consider $H_0:\theta^\star\geq0$ against $H_1:\theta^\star<0$.
+For a proper prior $\Pi_-$ supported on $(-\infty,0)$, the mixture
+$M_n^-=\int h_n(v,U_n)\,\Pi_-(dv)$ is a nonnegative martingale
+of mean one in the invariant filtration under $\theta^\star=0$.
+The extended Ville calibration has the same form as before, but is
+evaluated using the null distribution of the one-sided mixture,
+\[
+g_-(c)=\mathbb E_0\!\left[\min\{1,M_2^-/c\}\right],\qquad c>0.
+\]
+
+To see that $\theta^\star=0$ is least favourable, write $Y_i(a)=\sigma(Z_i+a)$, where $a\geq0$ and the $Z_i$ are independent standard normal variables. On each coupled path, increasing $a$ leaves the sample standard deviations unchanged and increases $T_n$, hence $U_n$, at every $n\geq2$. Since $h_n(v,u)$ is decreasing in $u$ for each $v<0$, integration gives $M_n^-(a)\leq M_n^-(0)$ simultaneously for all $n\geq2$, almost surely. Thus any threshold crossing under $a>0$ also occurs on the coupled path at $a=0$, so calibration at zero controls the probability of rejection throughout $H_0$. The upper-tailed case follows by reflection. If the prior is fitted from source data independent of the target observations, the argument holds conditionally on the source data. The same pathwise comparison holds for any nonzero $\sigma$-finite mixing measure on $(-\infty,0)$ whose mixture is finite almost surely from $n=2$. In particular, it applies to Lebesgue measure on $(-\infty,0)$, with its own extended Ville calibration at $\theta^\star=0$.
+
+Theorem~4 concerns translates on $\mathbb R$ and does not apply directly after conditioning on $v<0$. For translated densities satisfying its regular-variation assumptions, the same argument applies with the mixture integrals restricted to $(-\infty,0)$, the conditioning constant cancels in the extended Ville calibration. The limiting $p$-value is therefore the one obtained from Lebesgue measure on $(-\infty,0)$, rather than the two-sided benchmark $P_n^{\Leb}$.
+
+\subsection{Unequal variances}
+\label{sec:supp-welch}
+
+Welch's test is not covered by our construction. When $\sigma_X\neq\sigma_Y$, the denominator of
+\[
+T_W=\frac{\bar X-\bar Y}{\sqrt{S_X^{2}/n_X+S_Y^{2}/n_Y}}
+\]
+involves two sample variances with different scales. After standardisation, its distribution therefore still depends on $\rho=\sigma_X^{2}/\sigma_Y^{2}$. The Satterthwaite degrees of freedom \citep{satterthwaite1946approximate}
+provide an approximation to this distribution, but they do not eliminate the dependence on $\rho$. Consequently, replacing the fixed degrees of freedom in \eqref{eq:supp-LR} by the estimated $\widehat\nu$ does not yield a test martingale as both $\widehat\nu$ and the resulting reference density depend on the observed data and, through the variance ratio, on an unknown nuisance parameter.
+
+An anytime-valid analogue of Welch's test would therefore require a different construction, namely an $e$-process for the composite Behrens-Fisher null together with a calibration that accounts for the unknown $\rho$, for example through a supremum over $\rho$. We leave this extension for future work.
+
+
+
+
+\bibliographystyle{abbrvnat}
+\bibliography{robustttest}
+
+\end{document}
