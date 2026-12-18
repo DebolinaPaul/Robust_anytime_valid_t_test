@@ -1,0 +1,993 @@
+\documentclass[9pt]{beamer}
+
+\input{preamble} % Same preamble as your template; \input avoids a pre-document warning.
+\usepackage{amsmath,amssymb,booktabs,graphicx,natbib}
+\usepackage{tikz}
+\usepackage{array}
+\usepackage{colortbl}
+\usepackage{booktabs}
+\providecolor{oxfordblue}{RGB}{0,33,71}
+\providecolor{talkteal}{RGB}{0,120,105}
+\newcommand{\avP}{\mathbb P}
+\newcommand{\avE}{\mathbb E}
+\newcommand{\avR}{\mathbb R}
+\newcommand{\avLeb}{\mathrm{Leb}}
+\newcommand{\avEV}{\mathrm{eV}}
+\newcommand{\avV}{\mathrm V}
+\newcommand{\talksource}[1]{\par\medskip{\scriptsize\color{gray}#1\par}}
+\graphicspath{{figures/}}
+
+% \usepackage{tikz}
+
+% \newcommand{\jointportrait}[1]{%
+%     \begin{tikzpicture}
+%         \begin{scope}
+%             \clip (0,0) rectangle (3.4,3.4);
+%             \node[anchor=north,inner sep=0pt] at (1.7,3.4)
+%                 {\includegraphics[width=3.4cm]{#1}};
+%         \end{scope}
+%         \pgfresetboundingbox
+%         \path[use as bounding box] (0,0) rectangle (3.4,3.4);
+%     \end{tikzpicture}%
+% }
+
+
+
+
+\title[Anytime-valid $t$-tests]{Bayes-assisted anytime-valid $t$-tests\\[0.3em]
+  \large Gaussian means with unknown variance}
+\author[D. Paul]{Debolina Paul%\\[0.4em]
+ % \small Joint work with Patrick Rebeschini and Fran\c{c}ois Caron
+  }
+\institute{\textit{Department of Statistics}\\\textit{University of Oxford}}
+\date{} % Add your venue and date here.
+\hypersetup{pdftitle={Bayes-assisted anytime-valid t-tests for Gaussian means with unknown variance},
+  pdfauthor={Debolina Paul; Patrick Rebeschini; Francois Caron}}
+
+\begin{document}
+{
+\setbeamertemplate{footline}{}
+\setbeamertemplate{headline}{}
+\setbeamercolor{background canvas}{bg=oxfordblue}
+\setbeamercolor{title}{fg=white}
+\setbeamercolor{author}{fg=white}
+\setbeamercolor{institute}{fg=white}
+\setbeamercolor{date}{fg=white}
+\begin{frame}
+\maketitle
+\end{frame}
+}
+
+\begin{frame}{Joint work with}
+\centering
+
+\begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+        \centering
+        \includegraphics[
+            height=3.5cm,
+            width=0.9\linewidth,
+            keepaspectratio
+        ]{images/Patrick.jpeg}
+
+        \medskip
+        {\large\textbf{Patrick Rebeschini}}
+    \end{column}
+
+    \begin{column}{0.48\textwidth}
+        \centering
+        \includegraphics[
+            height=3.5cm,
+            width=0.9\linewidth,
+            keepaspectratio
+        ]{images/Francois.png}
+
+        \medskip
+        {\large\textbf{Fran\c{c}ois Caron}}
+    \end{column}
+\end{columns}
+
+\end{frame}
+
+
+
+\begin{frame}{Setting}
+\small
+
+We observe
+\[
+Y_i\stackrel{\mathrm{iid}}{\sim}N(\mu,\sigma^2),
+\qquad \theta^\star=\mu/\sigma,
+\qquad \sigma>0\text{ unknown},
+\]
+and test $H_0:\theta^\star=0$ against $H_1:\theta^\star\neq0$.
+
+\medskip
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.45}
+
+\begin{tabular}{
+@{}>{\raggedright\arraybackslash}p{.18\textwidth}
+   >{\raggedright\arraybackslash}p{.34\textwidth}
+   >{\raggedright\arraybackslash}p{.40\textwidth}@{}
+}
+& \textbf{Fixed sample}
+& \textbf{Anytime valid} \\
+\hline
+
+\textbf{Frequentist}
+& Usual $t$-test:\newline
+  Type-I error control at a fixed $n$.
+& A $p$-process:\newline
+  Type-I error control over all $n$. \\
+
+\textbf{Bayesian}
+& Prior on $\theta$:\newline
+  Using Bayes factor, with a prior on the effect size $\theta$.
+& \cellcolor{oxfordblue!10}
+  \textcolor{oxfordblue}{\textbf{Our setting:}}\newline
+  Prior-informed testing with
+  anytime-valid Type-I error control. \\
+
+\hline
+\end{tabular}
+\endgroup
+
+\medskip
+We design a $p$-process $P_n$, s.t. for every $\alpha\in(0,1)$,
+\[
+\sup_{\sigma>0}
+\mathbb P_{0,\sigma}
+\!\left(\exists n\geq2:P_n\leq\alpha\right)
+\leq\alpha.
+\]
+% \textcolor{red}{add an intuitive picture}
+\begin{center}
+  \includegraphics[width=0.5\linewidth,height=0.42\textheight,keepaspectratio]
+    {presentation/images/first_slide.pdf}
+\end{center}
+
+
+% \textbf{The problem.}
+% Under Ville calibration, a misspecified prior can lead to a substantial loss of power.
+
+% \begin{block}{Our question}
+% Can we use informative priors while retaining a useful
+% anytime-valid test under severe prior--data conflict?
+%\end{block}
+
+\note{
+The highlighted setting combines prior-weighted evidence with a frequentist guarantee under every null scale. An arbitrary Bayes factor does not automatically satisfy this guarantee.
+
+The next slide introduces the specific mixture construction and its Ville calibration.
+}
+
+\end{frame}
+
+
+
+% \begin{frame}{The question}
+% \small
+
+% We observe
+% \[
+% Y_i\stackrel{\mathrm{iid}}{\sim}N(\mu,\sigma^2),
+% \qquad
+% \theta^\star=\mu/\sigma,
+% \qquad \sigma>0\text{ unknown},
+% \]
+% and test $H_0:\theta^\star=0$ against $H_1:\theta^\star\neq0$.
+
+% \medskip
+% \textbf{Fixed-sample $t$-test.}
+% For a sample size $n$ chosen in advance, the usual $p$-value satisfies
+% \[
+% \mathbb P_{0,\sigma}(p_n\leq\alpha)=\alpha.
+% \]
+
+% \textbf{Anytime-valid setting.}
+% With sequential observations, we need to construct a $p$-process
+% $P_n=P_n(Y_1,\ldots,Y_n)\in[0,1]$ such that
+% \[
+% \sup_{\sigma>0}
+% \mathbb P_{0,\sigma}
+% \left(\exists n\geq2:P_n\leq\alpha\right)
+% \leq\alpha,
+% \qquad \alpha\in(0,1).
+% \]
+
+% \textbf{Bayesian $t$-test.}
+% A prior on the effect size weights the alternatives
+% when constructing a Bayes factor.
+
+% \begin{block}{Our question}
+% Can we use prior information to improve power while retaining
+% anytime validity and a useful test under prior--data conflict?
+% \end{block}
+
+% \end{frame}
+
+
+\begin{frame}{Prior mixtures under Ville calibration}
+\small
+
+Fix a proper prior $\Pi$ on the effect size $\theta$, independently of the observations.
+
+We can construct the likelihood ratio
+\[
+L_{n,\theta}
+=
+e^{-n\theta^2/2}
+\mathbb E_{R_n\sim\chi_n}
+\!\left[e^{\theta U_nR_n}\right],
+\qquad
+U_n=\frac{\sum_{i=1}^nY_i}
+{\sqrt{\sum_{i=1}^nY_i^2}}.
+\]
+
+Averaging over the prior gives the evidence process
+\[
+M_n=\int_{\mathbb R}L_{n,\theta}\,\Pi(d\theta).
+\]
+
+Under $H_0$, this is a nonnegative martingale in the
+scale-invariant filtration.
+% \[
+% \mathcal F_n^{\mathrm{inv}}
+% =
+% \sigma\!\left(
+% \frac{Y_1}{|Y_1|},\ldots,\frac{Y_n}{|Y_1|}
+% \right),
+% \qquad
+% \mathbb E_{0,\sigma}[M_2]=1
+% \quad\text{for every }\sigma>0.
+% \]
+
+\begin{block}{Ville calibration gives an anytime valid $p$-process}
+\[
+P_n^{\mathrm V}=\min\{1,M_n^{-1}\}
+%\quad\Longrightarrow\quad \sup_{\sigma>0} \mathbb P_{0,\sigma} \!\left(\exists n\geq2:P_n^{\mathrm V}\leq\alpha\right) \leq\alpha.
+\]
+\end{block}
+
+Validity holds for every fixed proper prior; power of the test depends on the choice of the prior.
+
+\talksource{Wang and Ramdas (2025a), Corollary 4.6.}
+
+\note{
+The expectation in the likelihood-ratio formula is over
+an auxiliary chi-distributed variable, with the data held fixed.
+
+Scale invariance removes the unknown sigma from the
+distribution of the transformed observations.
+Likelihood ratios in this filtration are martingales,
+and averaging against a fixed probability measure
+preserves that property.
+
+The martingale property is asserted for the invariant filtration. Ville's inequality bounds the event of ever crossing the threshold, giving the required anytime guarantee.
+
+The next slide examines how the evidence and its reciprocal calibration behave when the prior location is misspecified.
+}
+\end{frame}
+
+
+\begin{frame}{Prior misspecification under Ville calibration}
+\small
+
+Consider a location family with fixed shape and scale
+\[
+\pi_m(\theta)=\pi(\theta-m),
+\qquad |m|\to\infty.
+\]
+
+\begin{columns}[T,onlytextwidth]
+
+\begin{column}{0.56\textwidth}
+\centering
+\includegraphics[width=\linewidth]
+    {presentation/images/simulation_ville_n50.pdf}
+
+\smallskip
+{\scriptsize
+{\color{red}Cauchy}\quad
+{\color{blue!70!cyan}Gaussian}\quad
+{\color{orange}Student-$t_5$}
+}
+
+\smallskip
+{\scriptsize
+Fixed-time power estimated from $10{,}000$ datasets.\\
+$\theta^\star=0.5$, $n=50$, $\alpha=0.1$.
+}
+\end{column}
+
+\begin{column}{0.41\textwidth}
+\textbf{Degeneracy under prior translation}
+
+\smallskip
+%The prior mass assigned to any fixed bounded interval tends to zero.
+
+\medskip
+For every proper density $\pi$, fixed $n\geq2$,
+and dataset with positive sample variance,
+\[
+M_{n,m}\longrightarrow0.
+\]
+Consequently, reciprocal Ville calibration gives
+\[
+P_{n,m}^{\mathrm V}
+=
+\min\{1,M_{n,m}^{-1}\}
+\longrightarrow1.
+\]
+
+\textcolor{blue}{Consequence for power}\\
+Test remains anytime valid, but power drops to $0$.
+%Under any fixed alternative, the probability of rejection by a fixed finite horizon tends to zero, although the test remains anytime valid.
+\end{column}
+
+\end{columns}
+
+\medskip
+\begin{block}{Question}
+Can we use informative priors while retaining a useful anytime-valid test under severe prior-data conflict?
+%Under any fixed alternative, the probability of rejection by a fixed finite horizon tends to zero, although the test remains anytime valid.
+\end{block}
+
+\note{
+The figure reports rejection probability at n=50.
+The result also implies vanishing rejection probability
+over any fixed finite monitoring horizon.
+
+For the evidence limit, the observations and sample size
+are held fixed. For the power statement, the data-generating
+distribution and monitoring horizon are held fixed.
+In both cases, only the prior location varies.
+
+The result applies to every proper prior density,
+including Cauchy and Student-t priors.
+}
+
+\end{frame}
+
+
+\begin{frame}{Our proposal: extended Ville calibration}
+\small
+
+Let us fix a proper prior $\Pi$ and monitor its mixture evidence $M_n$ from $n=2$.
+
+\medskip
+\textbf{Extended Ville inequality (Wang and Ramdas, 2025b).}
+For every $c>0$,
+\[
+  \sup_{\sigma>0}\mathbb P_{0,\sigma}
+    (\exists n\ge2:M_n\ge c)
+  \le g_\Pi(c)
+  :=\mathbb E_{0,1}\!\left[\min\!\left\{1,\frac{M_2}{c}\right\}\right].
+\]
+
+\begin{columns}[T,onlytextwidth]
+
+\begin{column}{0.45\textwidth}
+\begin{block}{Ville}
+Calibration based on $\mathbb E_{0,1}[M_2]=1$,
+\[
+P_n^{\mathrm V}=\min\{1,M_n^{-1}\}.
+\]
+
+Rejection boundary,
+\[
+M_n\geq1/\alpha.
+\]
+\end{block}
+\end{column}
+
+\begin{column}{0.51\textwidth}
+\begin{block}{eVille}
+Calibration based on the null law of $M_2$,
+\[
+\boxed{
+\textcolor{brown}{P_n^{\mathrm E}=g_{\Pi}(M_n)}.}
+\]
+
+Rejection boundary,
+\[
+M_n\geq c_\alpha,
+\qquad g_{\Pi}(c_\alpha)=\alpha.
+\]
+\end{block}
+\end{column}
+
+\end{columns}
+
+\medskip
+For the same proper prior,
+\[
+g(c)\leq\min\{1,1/c\}
+\quad\Longrightarrow\quad
+P_n^{\mathrm E}\leq P_n^{\mathrm V},
+\qquad c_\alpha\leq1/\alpha.
+\]
+Thus, eVille retains anytime validity and rejects no later
+than Ville.
+
+\talksource{Extended Ville inequality: Wang and Ramdas (2025b).}
+
+\note{
+The expectation defining g is taken over hypothetical null
+samples under the chosen prior. Scale invariance permits
+calibration under N(0,1), uniformly over all null scales.
+
+Both procedures use identical evidence.
+The comparison follows from
+\[
+\mathbb E_{0,1}[\min\{1,M_2/c\}]
+\leq\min\{1,\mathbb E_{0,1}[M_2]/c\}
+=\min\{1,1/c\}.
+\]
+The rejection times need not differ.
+
+Our contribution concerns the behaviour of this calibration under prior-data conflict; the inequality itself is due to Wang and Ramdas.
+}
+\end{frame}
+
+\begin{frame}{Running $p$-processes without severe prior conflict}
+\small
+One fixed trajectory, where data is simulated from $N(0.5,1)$, with prior $\Pi=\mathrm{Cauchy}(0,1/\sqrt{2})$ and $\alpha=0.05$. The prior is centred near the true effect.
+
+\smallskip
+\centering
+\includegraphics[height=.27\textheight,width=.90\linewidth,keepaspectratio]
+  {presentation/images/cauchy_prior_m0.pdf}\par
+\smallskip
+\includegraphics[height=.43\textheight,width=.96\linewidth,keepaspectratio]
+  {presentation/images/running_pvalues_ville_eville_cauchy_zero.pdf}\par
+\smallskip
+\centering
+Both procedures first reject at $n=26$ on this trajectory.
+
+
+\end{frame}
+
+\begin{frame}{Running $p$-processes with severe prior conflict}
+\small
+One fixed trajectory, where data is simulated from $N(0.5,1)$, with prior
+$\Pi=\mathrm{Cauchy}(30,1/\sqrt{2})$ and $\alpha=0.05$. There is severe prior-data conflict.
+
+\smallskip
+\centering
+\includegraphics[height=.27\textheight,width=.90\linewidth,keepaspectratio]
+  {presentation/images/cauchy_prior_m30.pdf}\par
+\smallskip
+\includegraphics[height=.43\textheight,width=.96\linewidth,keepaspectratio]
+  {presentation/images/running_pvalues_ville_eville.pdf}\par
+\smallskip
+\centering
+eVille first rejects at \textbf{$n=49$}; Ville first rejects at
+\textbf{$n=112$}.
+\end{frame}
+
+\begin{frame}{Power under prior-data conflict: Ville versus extended Ville}
+\small
+
+The prior location varies; its shape and scale remain fixed.
+\[
+Y_i\stackrel{\mathrm{iid}}{\sim}N(0.5,1),
+\qquad n=50,
+\qquad \alpha=0.1.
+\]
+
+% Top row: Ville
+\begin{columns}[c,onlytextwidth]
+\begin{column}{0.60\textwidth}
+\centering
+\includegraphics[
+    width=\linewidth,
+    height=.3\textheight,
+    keepaspectratio
+]{presentation/images/simulation_ville_n50.pdf}
+\end{column}
+
+\begin{column}{0.37\textwidth}
+\textbf{Ville calibration}
+
+\smallskip
+Power decreases towards zero under severe
+prior-data conflict, including for heavy-tailed priors.
+\end{column}
+\end{columns}
+
+\medskip
+
+% Bottom row: extended Ville
+\begin{columns}[c,onlytextwidth]
+\begin{column}{0.60\textwidth}
+\centering
+\includegraphics[
+    width=\linewidth,
+    height=.3\textheight,
+    keepaspectratio
+]{presentation/images/simulation_eville_n50.pdf}
+\end{column}
+
+\begin{column}{0.37\textwidth}
+\textbf{Extended Ville calibration}
+
+\smallskip
+Cauchy and Student-$t_5$ power approaches the
+Lebesgue benchmark after an initial decrease.
+
+\smallskip
+Gaussian does not recover the benchmark.
+\end{column}
+\end{columns}
+
+\medskip
+\centering
+{\scriptsize
+{\color{red}Cauchy}\qquad
+{\color{blue!70!cyan}Gaussian}\qquad
+{\color{orange}Student-$t_5$}\qquad
+{\color{black}Lebesgue benchmark}
+\par\smallskip
+Fixed-time power estimated from $10{,}000$ datasets.
+}
+
+\end{frame}
+
+
+\begin{frame}{Recovery of the Lebesgue benchmark}
+\small
+
+Let $\pi_m(\theta)=\pi(\theta-m)$, where $\pi$ is a probability
+density on $\mathbb R$. Write $P_{n,m}^{\mathrm V}$ and
+$P_{n,m}^{\mathrm E}$ for the two calibrations of the same mixture.
+
+\medskip
+{\small
+\textbf{Lebesgue benchmark. (Lai, 1976)}
+Define $M_n^{\mathrm{Leb}}=\int_{\mathbb R}L_{n,\theta}\,d\theta$
+and $P_n^{\mathrm{Leb}}=g_{\mathrm{Leb}}(M_n^{\mathrm{Leb}})$, where
+\[
+  g_{\mathrm{Leb}}(c)
+  =\mathbb E_{0,1}\!\left[\min\{1,M_2^{\mathrm{Leb}}/c\}\right],
+  \qquad c>0.
+\]
+}
+
+\begingroup
+\setlength{\fboxsep}{7pt}
+\setlength{\fboxrule}{0.8pt}
+\noindent\fcolorbox{oxfordblue}{oxfordblue!3}{%
+\begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}
+\textbf{\color{oxfordblue}Theorem.}
+Fix $n\geq2$ and $y_{1:n}\in\mathbb R^n$ with $S_n^2>0$.
+
+\smallskip
+\textbf{(i) Reciprocal Ville.} For every proper density $\pi$,
+\[
+  \lim_{|m|\to\infty}P_{n,m}^{\mathrm V}(y_{1:n})=1.
+\]
+
+\textbf{(ii) Extended Ville.} Suppose that, for some $\beta>1$,
+$\pi(\pm tx)/\pi(\pm x)\to t^{-\beta}$ as $x\to\infty$,
+for every $t>0$ and for each sign. Then
+\[
+  \lim_{|m|\to\infty}P_{n,m}^{\mathrm E}(y_{1:n})
+  =P_n^{\mathrm{Leb}}(y_{1:n}).
+\]
+\end{minipage}%
+}
+\endgroup
+
+\end{frame}
+
+
+
+% \begin{frame}{The Lebesgue benchmark and its recovery}
+
+% \textcolor{red}{Main theorem in a box, make this text smaller. Also write main theorem}
+
+% \small
+
+% \textbf{The non-informative benchmark.}
+% Mixing against Lebesgue measure gives
+% \[
+% M_n^{\mathrm{Leb}}
+% =
+% \int_{\mathbb R}L_{n,\theta}\,d\theta
+% =
+% \sqrt{\frac{2\pi}{n}}
+% \left(1-\frac{U_n^2}{n}\right)^{-n/2},
+% \]
+% where $U_n=\sum_{i=1}^nY_i/\sqrt{\sum_{i=1}^nY_i^2}$.
+
+% For $n\geq2$, this is finite almost surely but has
+% infinite null expectation. We therefore use
+% \[
+% g_{\mathrm{Leb}}(c)
+% =
+% \mathbb E_{0,1}
+% \!\left[\min\left\{1,\frac{M_2^{\mathrm{Leb}}}{c}\right\}\right],
+% \qquad
+% P_n^{\mathrm{Leb}}
+% =
+% g_{\mathrm{Leb}}(M_n^{\mathrm{Leb}}).
+% \]
+
+% \begin{block}{Recovery under prior--data conflict}
+% Let $\pi_m(\theta)=\pi(\theta-m)$, where $\pi$ is a proper
+% density with regularly varying tails of index $-\beta$,
+% $\beta>1$.
+
+% \smallskip
+% For fixed $n\geq2$ and data with positive sample variance,
+% \[
+% P_{n,m}^{\mathrm V}\longrightarrow1,
+% \qquad
+% P_{n,m}^{\mathrm E}\longrightarrow P_n^{\mathrm{Leb}}
+% \qquad (|m|\to\infty).
+% \]
+% \end{block}
+
+% {\footnotesize
+% The tail condition holds for Cauchy and Student-$t_5$
+% priors, but not Gaussian priors.
+% }
+
+% \talksource{Benchmark: Lai (1976); Wang and Ramdas (2025a,b).}
+
+% \note{
+% Lebesgue measure assigns equal weight per unit of effect size.
+% It is not a probability distribution. Its mixture is infinite
+% at n=1, so monitoring begins at n=2.
+
+% The calibration has a closed form. Writing q=sqrt(pi)/c,
+% \[
+% g_{\mathrm{Leb}}(c)=
+% \begin{cases}
+% 1, & q\geq1,\\[3pt]
+% \displaystyle
+% \frac{2}{\pi}
+% \left[\arcsin(\sqrt q)+\sqrt{q(1-q)}\right],
+% & 0<q<1.
+% \end{cases}
+% \]
+
+% For recovery, the observations, sample size, prior shape
+% and prior scale remain fixed; only the location varies.
+% Writing a_m=pi(-m), we establish
+% \[
+% \frac{M_{n,m}}{a_m}\longrightarrow M_n^{\mathrm{Leb}},
+% \qquad
+% g_m(a_m c)\longrightarrow g_{\mathrm{Leb}}(c).
+% \]
+% Regular variation makes the rescaled prior locally flat.
+% A Gaussian envelope for the invariant likelihood ratio
+% controls the remaining tails of the mixture integral.
+
+% Extended Ville calibration removes the common vanishing
+% factor from the observed and null evidence.
+% Recovery does not imply that the benchmark always rejects
+% or is uniformly most powerful.
+% }
+% \end{frame}
+
+
+\begin{frame}[t]{RPL38: prior information from other cancer lineages}
+\medskip
+
+\small
+
+\textbf{Data.} DepMap 24Q4: 415 cell lines with recorded sex Female,
+one per recorded patient, across 17 lineages with at least 10 observations
+each. Negative Chronos scores indicate reduced growth after RPL38 knockout.
+
+\smallskip
+\textbf{Test.} For each held-out lineage $g$, test
+$H_{0,g}:\theta_g\geq0$ against $H_{1,g}:\theta_g<0$,
+where $\theta_g=\mu_g/\sigma_g$. Fit the priors to the 16 remaining
+lineage estimates $\bar Y_h/S_h$.
+
+\smallskip
+{\centering
+\includegraphics[width=\linewidth,height=.50\textheight,keepaspectratio]
+  {presentation/images/myeloid_evidence_and_priors.pdf}\par}
+
+\smallskip
+\textbf{Myeloid.} The target estimate is $-3.65$, compared with a
+fitted Gaussian prior centre of $-7.74$. In ascending \texttt{ModelID}
+order, eVille first rejects at $n=3$ and Ville at $n=7$.
+\end{frame}
+
+
+\begin{frame}[t]{Mean first rejection times across held-out lineages}
+
+\medskip
+\medskip
+
+For each held-out lineage, all procedures use the same 100 random
+observation orders. We report the mean first rejection time at $\alpha=0.05$, weighting the 17 lineages equally in the overall mean.
+
+\medskip
+\medskip
+  \smallskip
+  {\centering
+  \setlength{\tabcolsep}{6pt}
+  \begin{tabular}{@{}lrrrr@{}}
+    \toprule
+      & \multicolumn{2}{c}{All 17 lineages}
+      & \multicolumn{2}{c}{Myeloid} \\
+    \cmidrule(lr){2-3}\cmidrule(l){4-5}
+    Prior & Ville & eVille & Ville & eVille \\
+    \midrule
+    Gaussian (fitted)      & 2.63 & 2.48 & 3.82 & 3.61 \\
+    Student-$t_5$ (fitted) & 2.63 & 2.46 & 3.78 & 3.51 \\
+    Cauchy (fitted)        & 2.65 & 2.47 & 3.76 & 3.48 \\
+    Cauchy (Rouder)        & 3.52 & 3.52 & 4.30 & 4.30 \\
+    Lebesgue (improper)    &      & 2.53 &      & 3.36 \\
+    \bottomrule
+  \end{tabular}\par}
+\end{frame}
+
+
+\begin{frame}{Stopping times across held-out lineages}
+
+\begin{center}
+\includegraphics[
+    width=\linewidth,
+    height=\textheight,
+    keepaspectratio
+]{presentation/images/raw_stopping_times_all_lineages_no_laplace_no_horseshoe.pdf}
+\end{center}
+
+% {\footnotesize
+% \textbf{Gaussian prior:}
+% mean stopping times are \textbf{3.61 versus 3.82} for Myeloid
+% and \textbf{2.48 versus 2.63} across all lineages
+% (eVille versus Ville).
+% The average gains are modest.
+% }
+
+\note{
+Each row corresponds to one held-out lineage.
+The same 100 random orders are used for every method within
+that lineage. The illustrative ascending ModelID order
+is excluded from these averages.
+
+Segments join fitted-prior eVille and Ville means.
+The other symbols represent the one-sided Lebesgue
+and Rouder eVille benchmarks.
+
+All procedures rejected in every evaluated order.
+The overall averages weight the 17 lineages equally.
+
+These results describe sensitivity to observation order
+conditional on the observed data. They illustrate the
+calibration comparison but do not establish recovery
+under increasingly severe prior conflict.
+}
+\end{frame}
+
+
+
+
+% \begin{frame}{The non-informative benchmark}
+% \small
+
+% Consider the improper mixing measure
+% \[
+% \Pi_{\mathrm{Leb}}(d\theta)=d\theta.
+% \]
+% With
+% $U_n=\sum_{i=1}^nY_i/\sqrt{\sum_{i=1}^nY_i^2}$,
+% the corresponding mixture is
+% \[
+% M_n^{\mathrm{Leb}}
+% =
+% \int_{\mathbb R}L_{n,\theta}\,d\theta
+% =
+% \sqrt{\frac{2\pi}{n}}
+% \left(1-\frac{U_n^2}{n}\right)^{-n/2},
+% \qquad n\geq2.
+% \]
+
+% Under the null, $M_n^{\mathrm{Leb}}$ is finite almost surely
+% but has infinite expectation. Extended Ville calibration yields
+% \[
+% P_n^{\mathrm{Leb}}
+% =
+% g_{\mathrm{Leb}}(M_n^{\mathrm{Leb}}).
+% \]
+
+% For $c>0$, writing $q=\sqrt{\pi}/c$, the calibration has
+% the explicit form
+% \[
+% g_{\mathrm{Leb}}(c)
+% =
+% \begin{cases}
+% 1, & q\geq1,\\[3pt]
+% \displaystyle
+% \frac{2}{\pi}
+% \left[\arcsin(\sqrt q)+\sqrt{q(1-q)}\right],
+% & 0<q<1.
+% \end{cases}
+% \]
+
+% \talksource{Lai (1976); Wang and Ramdas (2025a,b).}
+
+% \note{
+% Lebesgue measure assigns equal weight per unit of effect size
+% and is not a probability distribution.
+
+% The mixture is infinite at n=1 and finite almost surely
+% for n>=2. Its infinite null expectation precludes
+% ordinary reciprocal Ville calibration.
+
+% The displayed calibration function is
+% \[
+% g_{\mathrm{Leb}}(c)
+% =
+% \mathbb E_{0,1}
+% \left[\min\{1,M_2^{\mathrm{Leb}}/c\}\right].
+% \]
+% Monitoring begins at n=2.
+
+% The benchmark provides a reference procedure;
+% it need not maximise power for every alternative.
+% }
+% \end{frame}
+
+% \begin{frame}{Recovery of the Lebesgue benchmark}
+% \small
+
+% Fix $n\geq2$ and a dataset with positive sample variance.
+% Let $\pi$ be a proper density with regularly varying tails
+% of index $-\beta$, where $\beta>1$. Define
+% \[
+% \pi_m(\theta)=\pi(\theta-m),
+% \qquad
+% a_m=\pi(-m)\longrightarrow0.
+% \]
+% Let $g_m$ be the extended Ville calibration associated with $\pi_m$.
+
+% \textbf{Local behaviour of the shifted density.}
+% As $|m|\to\infty$,
+% \[
+% \frac{\pi(\theta-m)}{a_m}\longrightarrow1
+% \qquad\text{uniformly on bounded sets.}
+% \]
+
+% \textbf{Limits of the evidence and calibration.}
+% A Gaussian tail bound for $L_{n,\theta}$ yields
+% \[
+% \frac{M_{n,m}}{a_m}\longrightarrow M_n^{\mathrm{Leb}},
+% \qquad
+% g_m(a_m c)\longrightarrow g_{\mathrm{Leb}}(c),
+% \quad c>0.
+% \]
+
+% \begin{block}{Consequences for the calibrated $p$-values}
+% \[
+% \begin{aligned}
+% P_{n,m}^{\mathrm V}
+% &=\min\{1,M_{n,m}^{-1}\}
+% \longrightarrow1,\\[3pt]
+% P_{n,m}^{\mathrm E}
+% &=g_m(M_{n,m})
+% \longrightarrow P_n^{\mathrm{Leb}}.
+% \end{aligned}
+% \]
+% \end{block}
+
+% {\footnotesize
+% The tail assumption includes Cauchy and Student-$t_5$ priors,
+% but excludes Gaussian priors.
+% }
+
+% \note{
+% The tail assumption is
+% \[
+% \pi(\pm x)\sim x^{-\beta}L_\pm(x),
+% \qquad \beta>1,
+% \]
+% where L_+ and L_- are positive slowly varying functions.
+
+% The observations, sample size, prior shape and prior scale
+% remain fixed; only the location m varies.
+
+% Local convergence of the rescaled density is supplemented
+% by a Gaussian envelope for the invariant likelihood ratio
+% to control the tails of the mixture integral.
+
+% The calibration limit follows by bounded convergence
+% under the null. Monotonicity of g_m and continuity of
+% g_Leb justify evaluating the calibration at the converging
+% rescaled evidence.
+
+% Thus, extended Ville calibration removes the common
+% multiplicative factor a_m from the observed and null evidence.
+% }
+% \end{frame}
+
+\begin{frame}{Conclusions}
+\small
+
+\begin{itemize}
+    \item Informative priors can improve power, but reciprocal
+    Ville calibration loses power under extreme
+    prior-location misspecification at a fixed horizon.
+
+    \medskip
+    \item For the same proper-prior mixture, extended Ville
+    preserves anytime validity and rejects before or
+    at the same time as Ville.
+
+    \medskip
+    \item For regularly varying priors, extended Ville
+    recovers the Lebesgue benchmark as the prior location
+    diverges, with the observations and sample size fixed.
+\end{itemize}
+
+\medskip
+\begin{block}{Future work}
+Establish analogous recovery results for testing problems
+with additional nuisance parameters.
+\end{block}
+\end{frame}
+
+
+\begin{frame}[noframenumbering]{References}
+\footnotesize
+\begin{thebibliography}{9}
+\bibitem[Lai(1976)]{lai1976}
+T. L. Lai (1976).
+\newblock On confidence sequences.
+\newblock \emph{Annals of Statistics}, 4(2), 265--280.
+\bibitem[P\'erez-Ortiz et al.(2024)]{perezortiz2024}
+M. F. P\'erez-Ortiz, T. Lardy, R. de Heide and P. D. Gr\"unwald (2024).
+\newblock E-statistics, group invariance and anytime-valid testing.
+\newblock \emph{Annals of Statistics}, 52(4), 1410--1432.
+\bibitem[Wang and Ramdas(2025a)]{wangramdas2025t}
+H. Wang and A. Ramdas (2025a).
+\newblock Anytime-valid $t$-tests and confidence sequences for Gaussian means with unknown variance.
+\newblock \emph{Sequential Analysis}, 44(1), 56--110.
+\bibitem[Wang and Ramdas(2025b)]{wangramdas2025ville}
+H. Wang and A. Ramdas (2025b).
+\newblock The extended Ville's inequality for nonintegrable nonnegative supermartingales.
+\newblock \emph{Bernoulli}, 31(4), 2723--2746.
+\bibitem[Ville(1939)]{ville1939}
+J. Ville (1939).
+\newblock \emph{\'Etude critique de la notion de collectif}.
+\newblock Gauthier-Villars.
+\bibitem[Shafer et al.(2011)]{shafer2011}
+G. Shafer, A. Shen, N. Vereshchagin and V. Vovk (2011).
+\newblock Test martingales, Bayes factors and $p$-values.
+\newblock \emph{Statistical Science}, 26(1), 84--101.
+\item Cortinovis, S., Kilian, V., and Caron, F. (2026). Confidence sequences with informative, bounded-influence priors. \emph{Electronic Journal of Statistics}, 20(2), 4727--4762.
+%\bibitem[Broad DepMap(2024)]{depmap2024} Broad DepMap (2024).
+%\newblock \emph{DepMap 24Q4 Public} [dataset].
+% \newblock DOI: \href{https://doi.org/10.25452/figshare.plus.27993248.v1}{10.25452/figshare.plus.27993248.v1}.
+\end{thebibliography}
+\end{frame}
+
+
+% 23. End of main talk. About 30 minutes including transitions.
+\begin{frame}
+\centering
+{\Large\color{oxfordblue}Thank you!}
+\vspace{0.7cm}
+
+debolina.paul@stats.ox.ac.uk
+\end{frame}
+
+% The remaining frames are for questions, not the planned 30 minutes.
+\appendix
+\setbeamertemplate{footline}{}
+
+
+
+
+\end{document}
